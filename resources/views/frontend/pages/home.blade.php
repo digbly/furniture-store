@@ -1,19 +1,15 @@
 @extends('frontend.layout')
 
-@section('content')
-    @php
-        $hasBlocks = ($template ?? null) !== null && ($blocks ?? []) !== [];
-    @endphp
-
-    @if ($hasBlocks)
-        <div class="space-y-20 sm:space-y-28">
-            @foreach ($template['blocks'] ?? [] as $container => $containerLabel)
-                @foreach ($blocks[$container] ?? [] as $block)
-                    @include('frontend.components.block-renderer', ['block' => $block])
-                @endforeach
+@if (($template ?? null) !== null && ($blocks ?? []) !== [])
+    @section('full')
+        @foreach ($template['blocks'] ?? [] as $container => $containerLabel)
+            @foreach ($blocks[$container] ?? [] as $block)
+                @include('frontend.components.block-renderer', ['block' => $block])
             @endforeach
-        </div>
-    @else
+        @endforeach
+    @endsection
+@else
+    @section('content')
         <header class="mb-10 text-center">
             <h1 class="text-4xl">{{ $heading ?? $siteName }}</h1>
             <p class="mt-3 text-slate-500">{{ $subheading ?? '' }}</p>
@@ -29,5 +25,5 @@
             </div>
             @include('frontend.components.pagination', ['paginator' => $posts])
         @endif
-    @endif
-@endsection
+        @endsection
+@endif

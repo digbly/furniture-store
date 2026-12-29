@@ -4,7 +4,7 @@
     $title = ($data['title'] ?? null) ?: $text('lookbook_title');
     $image = \App\Support\ThemeMedia::setting('lookbook_image', \App\Support\ThemeMedia::asset('lookbook.jpg'));
 @endphp
-<section class="grid gap-8 lg:grid-cols-[7fr_4fr] lg:gap-12" aria-label="{{ $title }}">
+<section class="container-page py-14 grid gap-8 lg:grid-cols-[7fr_4fr] lg:gap-12" aria-label="{{ $title }}">
     <img src="{{ $image }}" alt="{{ $title }}" loading="lazy" width="1600" height="1100" class="h-full min-h-72 w-full bg-sand object-cover">
     <div class="flex flex-col justify-center">
         <p class="eyebrow">{{ __('frontend.page_block_lookbook') }}</p>

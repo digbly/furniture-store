@@ -4,7 +4,8 @@ A furniture and home decor storefront for [Digbly CMS](https://github.com/digbly
 
 ## Features
 
-- Home page assembled from page blocks: hero, shop by room, new arrivals, shop the room, room collections, craft story, season offers, promo codes, journal and service promises.
+- Home page assembled from page blocks: three-slide hero, welcome story with optional video, service policies, "why choose us" grid, most-loved product carousel, collection banner, category mosaic, news carousel and partner logos. Shop the room, new arrivals, room collections, season offers and promo code blocks can also be added.
+- Catalog and product pages with a category and best-seller sidebar.
 - Catalogue with room filters, search, sorting; product pages with finishes and reviews; cart, promo codes and checkout (via [digbly/ecommerce](https://github.com/digbly/ecommerce-module)).
 - Blog, static pages, search and error pages.
 - English and Vietnamese, responsive, Tailwind CSS 4.
@@ -29,8 +30,8 @@ php artisan serve
 | What | Where |
 | --- | --- |
 | Home page sections, order and headings | Pages → Home |
-| Hero, room images, shop the room, craft story, service promises, footer, contact, social links | Customize |
-| Header, top bar and footer links | Menus (four locations) |
+| Slider, welcome story, reasons, policies, featured product slugs, collection banner, category images, partner logos, footer, contact, social links, home widgets | Customize |
+| Header menu, top bar and footer links | Menus (four locations) |
 | Sidebar widgets on content pages | Customize → Widgets |
 | Products, categories, coupons, payment, shipping | Shop |
 | Journal posts and their thumbnails | Blog |

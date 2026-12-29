@@ -10,7 +10,8 @@
     $flash = $flash ?? [];
     // Sidebar widgets belong to content pages, not the shopping journey.
     $showSidebar = ! empty($sidebarWidgets)
-        && ! request()->routeIs('*cart.*', '*checkout.*', '*orders.*', '*products.*', '*collections.*');
+        && ! request()->routeIs('*cart.*', '*checkout.*', '*orders.*', '*products.*', '*collections.*')
+        && ! (request()->routeIs('home', '*.home') && (string) theme_setting('home_widgets') === '0');
     $flashStyles = [
         'success' => 'border-brand bg-white text-brand',
         'error' => 'border-clay bg-white text-clay',
@@ -53,15 +54,21 @@
             @endif
 
             <main id="main-content" class="min-w-0 flex-1">
-                <div class="container-page py-8 sm:py-10">
-                    @yield('content')
+                @yield('breadcrumbs')
 
-                    @if ($showSidebar)
-                        <div class="mt-16 border-t border-slate-200 pt-10">
-                            @include('frontend.components.sidebar', ['widgets' => $sidebarWidgets])
-                        </div>
-                    @endif
-                </div>
+                @hasSection('full')
+                    @yield('full')
+                @else
+                    <div class="container-page py-10">
+                        @yield('content')
+                    </div>
+                @endif
+
+                @if ($showSidebar)
+                    <div class="container-page border-t border-slate-200 py-10">
+                        @include('frontend.components.sidebar', ['widgets' => $sidebarWidgets])
+                    </div>
+                @endif
             </main>
 
             @include('frontend.components.footer')

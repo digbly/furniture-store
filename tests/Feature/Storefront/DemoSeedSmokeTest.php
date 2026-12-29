@@ -31,14 +31,15 @@ class DemoSeedSmokeTest extends TestCase
             ->assertViewIs('frontend.pages.home')
             ->assertSee('Still &amp; Grain', false)
             ->assertSee('Furniture for unhurried homes')
-            ->assertSee('Shop by room')
+            ->assertSeeInOrder(['Made to stay', 'Why choose us', 'Most loved pieces', 'The quiet living collection', 'Featured categories', 'Latest news'])
             ->assertSee('Alder three-seat sofa')
-            ->assertSee('NEWHOME10');
+            ->assertSee('Alder Yard');
 
         $this->get('/vi')
             ->assertOk()
             ->assertSee('Nội thất cho ngôi nhà thong thả')
-            ->assertSee('Mua theo phòng')
+            ->assertSee('Danh mục nổi bật')
+            ->assertSee('href="/vi/about"', false)
             ->assertSee('Sofa ba chỗ Alder');
 
         $this->assertSame('USD', Currency::base());
@@ -96,14 +97,14 @@ class DemoSeedSmokeTest extends TestCase
             ->get('/admin/customize')
             ->assertOk()
             ->assertSee('Store contact &amp; announcement', false)
-            ->assertSee('Homepage hero')
+            ->assertSee('Homepage slider')
             ->assertSee('Service promises')
             ->assertSee('Footer &amp; social links', false);
 
         $this->actingAs($admin, 'web')
             ->get('/admin/menus')
             ->assertOk()
-            ->assertSee('Header rooms menu');
+            ->assertSee('Header main menu');
 
         $this->actingAs($admin, 'web')
             ->get('/admin/ecommerce/settings')

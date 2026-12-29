@@ -135,9 +135,10 @@ class StorefrontTest extends TestCase
             ->assertViewIs('frontend.pages.catalog')
             ->assertSee('Sony Bravia sony-tv');
 
+        // The sidebar still lists best sellers, so check the filtered grid itself.
         $this->get('/collections/all?min_price=200')
             ->assertOk()
-            ->assertDontSee('Sony Bravia sony-tv');
+            ->assertViewHas('products', fn (array $products): bool => $products['data'] === []);
     }
 
     public function test_product_page_shows_variants_and_allows_review_submission(): void

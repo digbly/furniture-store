@@ -4,7 +4,7 @@
     $title = ($data['title'] ?? null) ?: __('frontend.page_block_product_showcase');
 @endphp
 @if ($collections !== [])
-    <section x-data="{ active: 0 }" aria-label="{{ $title }}">
+    <section x-data="{ active: 0 }" class="container-page py-14" aria-label="{{ $title }}">
         @include('frontend.components.section-heading', ['title' => $title, 'subtitle' => $data['description'] ?? null])
 
         <div class="-mt-2 mb-8 flex gap-7 overflow-x-auto border-b border-slate-200" role="tablist" aria-label="{{ $title }}">

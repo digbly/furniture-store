@@ -6,7 +6,8 @@ party photographs, illustrations, logos or icons sets were copied.
 | Files | Source |
 | --- | --- |
 | `images/products/*.jpg`, `images/journal/*.jpg` (this directory) | Drawn by `generate_images.py` |
-| `public/images/furniture-store/**` (hero, rooms, lookbook, craft, placeholder, logo) | Drawn by `generate_images.py` |
+| `public/images/furniture-store/**/*.jpg`, `logo.svg` (slides, collection banners, rooms, lookbook, craft, placeholder) | Drawn by `generate_images.py` |
+| `public/images/furniture-store/partners/*.svg` | Hand-written wordmarks for fictional makers |
 
 The artwork is released with the template under its license. The store name,
 copy, addresses and contact details are fictional demo content.

@@ -9,6 +9,10 @@
 
 @section('title'){{ __('frontend.search') }}@endsection
 
+@section('breadcrumbs')
+    @include('frontend.components.breadcrumbs', ['title' => __('frontend.search')])
+@endsection
+
 @section('content')
     @include('frontend.components.page-header', ['title' => $heading])
 

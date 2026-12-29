@@ -40,7 +40,7 @@
     $reviewCount = (int) ($product['rating_count'] ?? 0);
     $reviewAvg = (float) ($product['rating_avg'] ?? 0);
     $ratingLabel = $messages['rating'] ?? 'Rating';
-    $inputClass = 'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15';
+    $inputClass = 'w-full border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15';
     $variantJson = \Illuminate\Support\Js::from($variants);
     $defaultIdJson = \Illuminate\Support\Js::from($defaultId);
     $labelsJson = \Illuminate\Support\Js::from($labels);
@@ -51,30 +51,19 @@
 
 @section('title'){{ $productName }}@endsection
 
+@section('breadcrumbs')
+    @include('frontend.components.breadcrumbs', [
+        'title' => $productName,
+        'crumbs' => ! empty($product['category_url']) && ! empty($product['category_name']) ? [$product['category_name'] => $product['category_url']] : [],
+    ])
+@endsection
+
 @section('content')
-    <nav aria-label="Breadcrumb" class="mb-4 text-sm text-slate-500">
-        <ol class="flex flex-wrap items-center gap-1.5">
-            <li>
-                <a href="{{ home_url() }}" class="inline-flex items-center gap-1 transition-colors hover:text-brand">
-                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10z"/>
-                    </svg>
-                    {{ $messages['home_breadcrumb'] ?? 'Home' }}
-                </a>
-            </li>
-            <li aria-hidden="true" class="text-slate-300">/</li>
-            @if (! empty($product['category_url']) && ! empty($product['category_name']))
-                <li>
-                    <a href="{{ $product['category_url'] }}" class="transition-colors hover:text-brand">{{ $product['category_name'] }}</a>
-                </li>
-                <li aria-hidden="true" class="text-slate-300">/</li>
-            @elseif (! empty($product['category_name']))
-                <li>{{ $product['category_name'] }}</li>
-                <li aria-hidden="true" class="text-slate-300">/</li>
-            @endif
-            <li aria-current="page" class="min-w-0 truncate font-medium text-slate-800">{{ $productName }}</li>
-        </ol>
-    </nav>
+    <div class="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <div class="order-last lg:order-first">
+        @include('frontend.components.shop-sidebar')
+    </div>
+
 
     <div
         x-data="{
@@ -116,15 +105,15 @@
                 this.qty = 1;
             }
         }"
-        class="space-y-8"
+        class="min-w-0 space-y-10"
     >
-        <section class="grid gap-6 rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6 lg:grid-cols-2 lg:gap-8">
+        <section class="grid gap-8 md:grid-cols-2">
             {{-- Gallery --}}
             <div
                 x-data="{ active: 0, images: {{ \Illuminate\Support\Js::from($gallery) }} }"
                 class="min-w-0"
             >
-                <div class="relative aspect-square overflow-hidden rounded-xl border border-slate-200/70 bg-white">
+                <div class="relative aspect-square overflow-hidden border border-slate-200/70 bg-white">
                     <img
                         :src="images[active]?.url ?? {{ \Illuminate\Support\Js::from($firstGalleryUrl) }}"
                         :alt="images[active]?.alt ?? {{ \Illuminate\Support\Js::from($firstGalleryAlt) }}"
@@ -135,11 +124,11 @@
                         class="h-full w-full object-cover"
                     >
                     @if (empty($product['in_stock']))
-                        <span class="absolute left-3 top-3 inline-flex items-center rounded-md bg-slate-700/90 px-2.5 py-1 text-xs font-semibold text-white">
+                        <span class="absolute left-3 top-3 inline-flex items-center bg-slate-700/90 px-2.5 py-1 text-xs font-semibold text-white">
                             {{ $messages['out_of_stock'] ?? 'Out of stock' }}
                         </span>
                     @elseif (! empty($product['on_sale']) && (int) ($product['discount_percent'] ?? 0) > 0)
-                        <span class="absolute left-3 top-3 inline-flex items-center rounded-md bg-brand px-2.5 py-1 text-xs font-bold text-white">
+                        <span class="absolute left-3 top-3 inline-flex items-center bg-brand px-2.5 py-1 text-xs font-bold text-white">
                             -{{ (int) $product['discount_percent'] }}%
                         </span>
                     @endif
@@ -154,7 +143,7 @@
                                 :aria-pressed="active === {{ $index }} ? 'true' : 'false'"
                                 aria-pressed="{{ $index === 0 ? 'true' : 'false' }}"
                                 aria-label="{{ str_replace(':number', (string) ($index + 1), $messages['gallery_thumbnail'] ?? 'Product image :number') }}"
-                                class="h-16 w-16 shrink-0 overflow-hidden rounded-lg border bg-white p-1 transition sm:h-20 sm:w-20"
+                                class="h-16 w-16 shrink-0 overflow-hidden border bg-white p-1 transition sm:h-20 sm:w-20"
                                 :class="active === {{ $index }} ? 'border-brand ring-2 ring-brand/20' : 'border-slate-200 hover:border-slate-300'"
                             >
                                 <img
@@ -206,13 +195,13 @@
                     @endif
                 </div>
 
-                <div class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl bg-brand/5 px-4 py-3">
+                <div class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 bg-brand/5 px-4 py-3">
                     <span class="text-2xl font-semibold text-brand sm:text-3xl" x-text="price">{{ $product['price_formatted'] ?? '' }}</span>
                     @if (! empty($product['compare_price_formatted']))
                         <span class="text-base font-medium text-slate-400 line-through" x-show="hasDiscount" x-text="comparePrice">{{ $product['compare_price_formatted'] }}</span>
                     @endif
                     @if (! empty($product['discount_percent']))
-                        <span class="inline-flex items-center rounded-md bg-brand px-2 py-0.5 text-xs font-bold text-white" x-show="hasDiscount" x-text="'-' + discountPercent + '%'">
+                        <span class="inline-flex items-center bg-brand px-2 py-0.5 text-xs font-bold text-white" x-show="hasDiscount" x-text="'-' + discountPercent + '%'">
                             -{{ (int) $product['discount_percent'] }}%
                         </span>
                     @endif
@@ -243,7 +232,7 @@
                                     aria-pressed="{{ $isSelected ? 'true' : 'false' }}"
                                     @if (empty($variant['in_stock'])) disabled @endif
                                     :disabled="{{ \Illuminate\Support\Js::from(empty($variant['in_stock'])) }}"
-                                    class="flex flex-col gap-0.5 rounded-lg border px-3 py-2 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-50"
+                                    class="flex flex-col gap-0.5 border px-3 py-2 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-50"
                                     :class="String(selectedId) === String({{ $variantIdJs }}) ? 'border-brand bg-brand/5 ring-2 ring-brand/15' : 'border-slate-200 bg-white hover:border-slate-300'"
                                 >
                                     <span class="font-semibold text-slate-800">{{ $variantLabel }}</span>
@@ -282,7 +271,7 @@
 
                     <div class="flex flex-wrap items-center gap-3">
                         <label for="product-quantity" class="text-sm font-semibold text-slate-700">{{ $messages['quantity'] ?? 'Quantity' }}</label>
-                        <div class="inline-flex items-stretch overflow-hidden rounded-lg border border-slate-200 bg-white">
+                        <div class="inline-flex items-stretch overflow-hidden border border-slate-200 bg-white">
                             <button type="button" class="px-3 py-2 text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-800" @click="if (qty > 1) qty--" aria-label="{{ $messages['quantity'] ?? 'Quantity' }} -">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg>
                             </button>
@@ -311,7 +300,7 @@
                             value="1"
                             :disabled="!canBuy"
                             @if (! $defaultCanBuy) disabled @endif
-                            class="inline-flex flex-1 items-center justify-center rounded-lg bg-ink px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-ink/90 disabled:cursor-not-allowed disabled:bg-slate-300"
+                            class="inline-flex flex-1 items-center justify-center bg-ink px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-ink/90 disabled:cursor-not-allowed disabled:bg-slate-300"
                         >
                             {{ $messages['buy_now'] ?? 'Buy now' }}
                         </button>
@@ -319,7 +308,7 @@
                             type="submit"
                             :disabled="!canBuy"
                             @if (! $defaultCanBuy) disabled @endif
-                            class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-300"
+                            class="inline-flex flex-1 items-center justify-center gap-2 bg-brand px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-300"
                         >
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 7H6.2"/>
@@ -380,8 +369,14 @@
         </section>
 
         {{-- Description --}}
-        <section class="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
-            <h2 class="mb-4 text-lg font-bold tracking-tight text-ink">{{ $messages['product_description'] ?? 'Product description' }}</h2>
+        <div x-data="{ tab: window.location.hash === '#reviews' ? 'reviews' : 'description' }" @hashchange.window="if (window.location.hash === '#reviews') tab = 'reviews'">
+        <div class="mb-6 flex flex-wrap border-b border-slate-200" role="tablist">
+            @foreach (['description' => __('frontend.description'), 'details' => __('frontend.additional_info'), 'reviews' => __('frontend.reviews')] as $tabKey => $tabLabel)
+                <button type="button" role="tab" id="tab-{{ $tabKey }}" aria-controls="panel-{{ $tabKey }}" :aria-selected="(tab === '{{ $tabKey }}').toString()" @click="tab = '{{ $tabKey }}'" class="px-6 py-3 text-sm font-medium" :class="tab === '{{ $tabKey }}' ? 'bg-teal text-white' : 'text-slate-600 hover:text-clay'">{{ $tabLabel }}</button>
+            @endforeach
+        </div>
+
+        <section id="panel-description" role="tabpanel" aria-labelledby="tab-description" x-show="tab === 'description'">
             @if (! empty($product['content']))
                 <div class="article-content">{!! $product['content'] !!}</div>
             @else
@@ -390,8 +385,7 @@
         </section>
 
         {{-- Additional information --}}
-        <section class="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
-            <h2 class="mb-4 text-lg font-bold tracking-tight text-ink">{{ $messages['additional_info'] ?? 'Additional information' }}</h2>
+        <section id="panel-details" role="tabpanel" aria-labelledby="tab-details" x-show="tab === 'details'" x-cloak>
             <dl class="grid gap-x-8 gap-y-0 text-sm sm:grid-cols-2">
                 @if ($defaultSku)
                     <div class="flex gap-3 border-b border-slate-100 py-2">
@@ -433,14 +427,14 @@
         </section>
 
         {{-- Reviews --}}
-        <section id="reviews" class="scroll-mt-24 rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+        <section id="reviews" class="scroll-mt-24" x-show="tab === 'reviews'" x-cloak role="tabpanel" aria-labelledby="tab-reviews">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-lg font-bold tracking-tight text-ink">{{ $messages['customer_reviews'] ?? 'Customer reviews' }}</h2>
                 <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">{{ $reviewCount }}</span>
             </div>
 
             @if ($reviewStatus)
-                <div role="status" class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+                <div role="status" class="mb-4 border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
                     {{ $reviewStatus }}
                 </div>
             @endif
@@ -448,7 +442,7 @@
             <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
                 <div class="min-w-0 space-y-4">
                     @if ($reviewCount > 0)
-                        <div class="flex flex-wrap items-center gap-3 rounded-lg bg-slate-50 px-4 py-3">
+                        <div class="flex flex-wrap items-center gap-3 bg-slate-50 px-4 py-3">
                             @include('frontend.components.rating', [
                                 'rating' => $reviewAvg,
                                 'count' => $reviewCount,
@@ -498,7 +492,7 @@
                 </div>
 
                 <div class="min-w-0">
-                    <form action="{{ home_url('products/'.$product['id'].'/reviews', $locale) }}" method="POST" class="space-y-4 rounded-lg border border-slate-200/80 bg-slate-50/60 p-4">
+                    <form action="{{ home_url('products/'.$product['id'].'/reviews', $locale) }}" method="POST" class="space-y-4 border border-slate-200/80 bg-slate-50/60 p-4">
                         @csrf
                         <h3 class="text-base font-bold text-ink">{{ $messages['write_review'] ?? 'Write a review' }}</h3>
 
@@ -508,7 +502,7 @@
                             </legend>
                             <div class="flex flex-wrap gap-1.5">
                                 @for ($star = 5; $star >= 1; $star--)
-                                    <label class="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-600 transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand/5 has-[:checked]:text-brand has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30">
+                                    <label class="inline-flex cursor-pointer items-center gap-1 border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-600 transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand/5 has-[:checked]:text-brand has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30">
                                         <input
                                             type="radio"
                                             name="rating"
@@ -562,7 +556,7 @@
                             @enderror
                         </div>
 
-                        <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-dark">
+                        <button type="submit" class="inline-flex w-full items-center justify-center bg-brand px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-dark">
                             {{ $messages['submit_review'] ?? 'Submit review' }}
                         </button>
 
@@ -572,22 +566,21 @@
             </div>
         </section>
 
+        </div>
+
         @if (count($upsells) > 0)
             <section>
-                <div class="mb-4 flex items-center justify-between gap-2">
-                    <h2 class="text-lg font-bold tracking-tight text-ink">{{ $messages['upsell_products'] ?? 'You may also like' }}</h2>
-                </div>
-                @include('frontend.components.product-grid', ['products' => $upsells])
+                @include('frontend.components.title', ['title' => __('frontend.upsell_products')])
+                @include('frontend.components.carousel', ['items' => $upsells, 'partial' => 'frontend.components.product-card', 'key' => 'product', 'itemClass' => 'w-1/2 md:w-1/3'])
             </section>
         @endif
 
         @if (count($related) > 0)
             <section>
-                <div class="mb-4 flex items-center justify-between gap-2">
-                    <h2 class="text-lg font-bold tracking-tight text-ink">{{ $messages['related_products'] ?? 'Related products' }}</h2>
-                </div>
-                @include('frontend.components.product-grid', ['products' => $related])
+                @include('frontend.components.title', ['title' => __('frontend.related_products')])
+                @include('frontend.components.carousel', ['items' => $related, 'partial' => 'frontend.components.product-card', 'key' => 'product', 'itemClass' => 'w-1/2 md:w-1/3'])
             </section>
         @endif
+    </div>
     </div>
 @endsection

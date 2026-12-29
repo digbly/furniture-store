@@ -543,6 +543,10 @@ def detail(path, kind):
     scene.save(path)
 
 
+# Partner wordmarks in public/images/furniture-store/partners are hand-written SVG
+# for fictional makers.
+
+
 def logo(path):
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">'
            '<path d="M6 44V22C6 12 14 4 24 4s18 8 18 18v22" fill="none" stroke="#33443a" stroke-width="3"/>'
@@ -558,10 +562,11 @@ def main():
         render(slug + '-alt', lambda s: draw(s, second), index + 1, scale, lift)
     os.makedirs(SITE, exist_ok=True)
     logo(os.path.join(SITE, 'logo.svg'))
-    room(os.path.join(SITE, 'hero.jpg'), 'hero', 1600, 1200)
     room(os.path.join(SITE, 'lookbook.jpg'), 'look', 1600, 1100)
     for slug, kind in (('living-room', 'living'), ('dining-room', 'dining'), ('bedroom', 'bedroom'), ('workspace', 'workspace'), ('decor-lighting', 'decor')):
         room(os.path.join(SITE, 'rooms', slug + '.jpg'), kind, 1400, 1050)
+    for name, kind in (('slide-1', 'hero'), ('slide-2', 'dining'), ('slide-3', 'bedroom'), ('collection-1', 'look'), ('collection-2', 'workspace')):
+        room(os.path.join(SITE, name + '.jpg'), kind, 1920, 800)
     detail(os.path.join(SITE, 'craft.jpg'), 2)
     for index, name in enumerate(('slow-living-room', 'choosing-wood', 'sideboard-styling', 'small-space-light')):
         detail(os.path.join(JOURNAL, name + '.jpg'), index)

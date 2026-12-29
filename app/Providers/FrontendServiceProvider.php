@@ -39,8 +39,15 @@ class FrontendServiceProvider extends ServiceProvider
     protected const SETTING_DEFAULTS = [
         'email' => 'hello@example.com',
         'hero_cta_url' => '/collections/all',
-        'hero_secondary_url' => '/collections/living-room',
         'craft_cta_url' => '/our-workshop',
+        'collection_url_1' => '/collections/living-room',
+        'collection_url_2' => '/collections/dining-room',
+        'partner_name_1' => 'Alder Yard',
+        'partner_name_2' => 'Fernwood Mill',
+        'partner_name_3' => 'Kiln Nine',
+        'partner_name_4' => 'Loomhouse',
+        'partner_name_5' => 'North Joinery',
+        'partner_name_6' => 'Pale Oak Studio',
     ];
 
     public function register(): void
@@ -59,6 +66,7 @@ class FrontendServiceProvider extends ServiceProvider
         $this->registerThemeSettings();
         $this->registerCustomizePanels();
         $this->registerViewComposer();
+        $this->registerPartialComposers();
     }
 
     /**
@@ -178,6 +186,14 @@ class FrontendServiceProvider extends ServiceProvider
     {
         $blocks = [
             'hero' => [],
+            'reasons' => [],
+            'favourites' => [
+                'data' => fn (PageBlockModel $block, array $data): array => [
+                    'products' => ProductPresenter::collection($this->chosenProducts('favourite_products', (int) ($data['limit'] ?? 8))),
+                ],
+            ],
+            'collection' => [],
+            'partners' => [],
             'rooms' => [
                 'data' => fn (PageBlockModel $block, array $data): array => [
                     'categories' => array_slice(CategoryPresenter::tree(), 0, max(1, (int) ($data['limit'] ?? 5))),
@@ -190,7 +206,7 @@ class FrontendServiceProvider extends ServiceProvider
             ],
             'lookbook' => [
                 'data' => fn (PageBlockModel $block, array $data): array => [
-                    'products' => ProductPresenter::collection($this->lookbookProducts()),
+                    'products' => ProductPresenter::collection($this->chosenProducts('lookbook_products', 3)),
                 ],
             ],
             'product_showcase' => [
@@ -249,24 +265,47 @@ class FrontendServiceProvider extends ServiceProvider
     }
 
     /**
-     * Products listed beside the styled room, chosen by slug in the customizer.
+     * Products chosen by slug in a customizer setting, else the latest ones.
      *
      * @return Collection<int, Product>
      */
-    protected function lookbookProducts(): Collection
+    protected function chosenProducts(string $setting, int $limit): Collection
     {
-        $slugs = array_values(array_filter(array_map('trim', explode(',', (string) theme_setting('lookbook_products')))));
+        $slugs = array_values(array_filter(array_map('trim', explode(',', (string) theme_setting($setting)))));
 
         if ($slugs === []) {
-            return $this->latestProducts(3);
+            return $this->latestProducts($limit);
         }
 
         return Product::query()
             ->published()
             ->with(['translations', 'variants', 'categories.translations'])
             ->whereHas('translations', fn ($query) => $query->whereIn('slug', $slugs))
-            ->limit(6)
+            ->limit(max(1, $limit))
             ->get();
+    }
+
+    /**
+     * Data for the shop sidebar and the footer news list.
+     */
+    protected function registerPartialComposers(): void
+    {
+        view()->composer('frontend.components.shop-sidebar', function ($view): void {
+            $view->with('sidebarRooms', CategoryPresenter::tree());
+            $view->with('bestSellers', ProductPresenter::collection(
+                Product::query()
+                    ->published()
+                    ->with(['translations', 'variants', 'categories.translations'])
+                    ->orderByDesc('rating_count')
+                    ->latest()
+                    ->limit(5)
+                    ->get()
+            ));
+        });
+
+        view()->composer('frontend.components.footer', function ($view): void {
+            $view->with('footerPosts', $this->presentPosts($this->postsForBlock(['limit' => 3])));
+        });
     }
 
     /**
@@ -419,30 +458,56 @@ class FrontendServiceProvider extends ServiceProvider
             'store_hero' => [
                 'priority' => 12,
                 'controls' => ['hero_image' => 'image']
-                    + $texts(['hero_eyebrow', 'hero_title', 'hero_subtitle', 'hero_cta_label'])
+                    + $texts(['hero_title', 'hero_subtitle'])
                     + ['hero_cta_url' => 'text']
-                    + $texts(['hero_secondary_label'])
-                    + ['hero_secondary_url' => 'text'],
-            ],
-            'store_rooms' => [
-                'priority' => 13,
-                'controls' => array_fill_keys(['room_image_1', 'room_image_2', 'room_image_3', 'room_image_4', 'room_image_5'], 'image'),
-            ],
-            'store_lookbook' => [
-                'priority' => 14,
-                'controls' => ['lookbook_image' => 'image'] + $texts(['lookbook_title', 'lookbook_text']) + ['lookbook_products' => 'text', 'season_ends_at' => 'text'],
+                    + ['hero_image_2' => 'image']
+                    + $texts(['hero_title_2', 'hero_subtitle_2'])
+                    + ['hero_image_3' => 'image']
+                    + $texts(['hero_title_3', 'hero_subtitle_3']),
             ],
             'store_craft' => [
-                'priority' => 15,
-                'controls' => ['craft_image' => 'image'] + $texts(['craft_title', 'craft_text', 'craft_cta_label']) + ['craft_cta_url' => 'text'],
+                'priority' => 13,
+                'controls' => ['craft_image' => 'image', 'craft_video_url' => 'text']
+                    + $texts(['craft_title', 'craft_text', 'craft_cta_label'])
+                    + ['craft_cta_url' => 'text'],
+            ],
+            'store_reasons' => [
+                'priority' => 17,
+                'controls' => $texts(array_merge(...array_map(fn (int $n) => ["reason_{$n}_title", "reason_{$n}_text"], range(1, 6)))),
+            ],
+            'store_products' => [
+                'priority' => 18,
+                'controls' => ['favourite_products' => 'text', 'lookbook_image' => 'image']
+                    + $texts(['lookbook_title', 'lookbook_text'])
+                    + ['lookbook_products' => 'text', 'season_ends_at' => 'text'],
+            ],
+            'store_collection' => [
+                'priority' => 19,
+                'controls' => ['collection_image_1' => 'image']
+                    + $texts(['collection_title_1', 'collection_text_1'])
+                    + ['collection_url_1' => 'text', 'collection_image_2' => 'image']
+                    + $texts(['collection_title_2', 'collection_text_2'])
+                    + ['collection_url_2' => 'text'],
+            ],
+            'store_rooms' => [
+                'priority' => 20,
+                'controls' => array_fill_keys(['room_image_1', 'room_image_2', 'room_image_3', 'room_image_4', 'room_image_5'], 'image'),
+            ],
+            'store_partners' => [
+                'priority' => 21,
+                'controls' => array_merge(...array_map(fn (int $n) => [
+                    "partner_logo_{$n}" => 'image',
+                    "partner_name_{$n}" => 'text',
+                    "partner_url_{$n}" => 'text',
+                ], range(1, 6))),
             ],
             'store_services' => [
                 'priority' => 16,
                 'controls' => $texts(['service_1_title', 'service_1_text', 'service_2_title', 'service_2_text', 'service_3_title', 'service_3_text', 'service_4_title', 'service_4_text']),
             ],
             'store_footer' => [
-                'priority' => 17,
-                'controls' => $texts(['footer_about', 'footer_note', 'visit_title', 'visit_text'])
+                'priority' => 22,
+                'controls' => ['home_widgets' => 'text'] + $texts(['footer_about', 'footer_note', 'visit_title'])
                     + ['social_facebook' => 'text', 'social_instagram' => 'text', 'social_pinterest' => 'text', 'social_youtube' => 'text'],
             ],
         ];

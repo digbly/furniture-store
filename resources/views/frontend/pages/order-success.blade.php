@@ -21,7 +21,7 @@
     @endphp
 
     {{-- Success header --}}
-    <section class="mb-6 rounded-xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 sm:p-8">
+    <section class="mb-6 bg-white p-6 text-center ring-1 ring-slate-200 sm:p-8">
         <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-4 ring-emerald-50/60">
             <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="m5 13 4 4L19 7" />
@@ -31,7 +31,7 @@
         <p class="mt-1 text-base font-semibold text-ink">{{ $messages['thank_you_order'] ?? 'Thank you for your order!' }}</p>
         <p class="mt-1 text-sm text-slate-500">{{ $messages['order_placed'] ?? 'Your order has been placed successfully.' }}</p>
 
-        <div class="mx-auto mt-4 max-w-2xl rounded-xl px-4 py-3 text-sm {{ $isPending ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-800' }}" role="status">
+        <div class="mx-auto mt-4 max-w-2xl px-4 py-3 text-sm {{ $isPending ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-800' }}" role="status">
             {{ $isPending
                 ? ($messages['order_success_pending_message'] ?? 'We have received your order and will contact you shortly to confirm delivery.')
                 : ($messages['order_success_paid_message'] ?? 'Your payment has been confirmed. We are preparing your order.') }}
@@ -96,7 +96,7 @@
     <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div class="space-y-6">
             @if (! empty($instructions))
-                <section class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6" aria-labelledby="order-instructions-heading">
+                <section class="rounded-xl bg-white p-5 ring-1 ring-slate-200 sm:p-6" aria-labelledby="order-instructions-heading">
                     <h2 id="order-instructions-heading" class="flex items-center gap-2 text-lg font-bold text-slate-900">
                         <svg class="h-5 w-5 text-clay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <circle cx="12" cy="12" r="9" />
@@ -109,7 +109,7 @@
             @endif
 
             {{-- Order details --}}
-            <section class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200" aria-labelledby="order-details-heading">
+            <section class="overflow-hidden bg-white ring-1 ring-slate-200" aria-labelledby="order-details-heading">
                 <h2 id="order-details-heading" class="border-b border-slate-100 px-5 py-4 text-lg font-bold text-slate-900 sm:px-6">{{ $messages['order_details'] ?? 'Order details' }}</h2>
 
                 <div class="hidden border-b border-slate-100 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400 sm:grid sm:grid-cols-[minmax(0,1fr)_4rem_8rem_8rem] sm:gap-4 sm:px-6">
@@ -198,7 +198,7 @@
         </div>
 
         <aside class="space-y-4">
-            <section class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200" aria-labelledby="order-delivery-heading">
+            <section class="rounded-xl bg-white p-5 ring-1 ring-slate-200" aria-labelledby="order-delivery-heading">
                 <h2 id="order-delivery-heading" class="flex items-center gap-2 text-lg font-bold text-slate-900">
                     <svg class="h-5 w-5 text-clay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
@@ -241,14 +241,14 @@
             </section>
 
             <div class="flex flex-col gap-2.5">
-                <a href="{{ home_url('collections/all', $locale) }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark">
+                <a href="{{ home_url('collections/all', $locale) }}" class="inline-flex items-center justify-center gap-2 bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark">
                     {{ $messages['continue_shopping'] ?? 'Continue shopping' }}
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M5 12h14" />
                         <path d="m13 6 6 6-6 6" />
                     </svg>
                 </a>
-                <a href="{{ home_url() }}" class="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink ring-1 ring-slate-200 transition hover:bg-slate-50">
+                <a href="{{ home_url() }}" class="inline-flex items-center justify-center bg-white px-5 py-3 text-sm font-semibold text-ink ring-1 ring-slate-200 transition hover:bg-slate-50">
                     {{ $messages['home'] ?? 'Home' }}
                 </a>
             </div>

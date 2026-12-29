@@ -17,6 +17,8 @@
  },
  "theme_settings": {
   "email": "hello@example.com",
+  "home_widgets": "0",
+  "favourite_products": "alder-three-seat-sofa,fenwick-two-seat-sofa,ridge-coffee-table,spindle-dining-chair,orchard-sideboard,wren-nightstand,arch-floor-mirror,ladder-open-bookcase,river-stoneware-vase",
   "lookbook_products": "alder-three-seat-sofa,ridge-coffee-table,reed-floor-lamp"
  },
  "categories": [
@@ -2329,9 +2331,91 @@
      }
     },
     {
-     "block": "rooms",
+     "block": "craft",
      "container": "content",
      "display_order": 2,
+     "data": {},
+     "translations": {
+      "en": {
+       "label": "craft",
+       "fields": {}
+      },
+      "vi": {
+       "label": "craft",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "services",
+     "container": "content",
+     "display_order": 3,
+     "data": {},
+     "translations": {
+      "en": {
+       "label": "services",
+       "fields": {}
+      },
+      "vi": {
+       "label": "services",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "reasons",
+     "container": "content",
+     "display_order": 4,
+     "data": {},
+     "translations": {
+      "en": {
+       "label": "reasons",
+       "fields": {}
+      },
+      "vi": {
+       "label": "reasons",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "favourites",
+     "container": "content",
+     "display_order": 5,
+     "data": {
+      "limit": 8
+     },
+     "translations": {
+      "en": {
+       "label": "favourites",
+       "fields": {}
+      },
+      "vi": {
+       "label": "favourites",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "collection",
+     "container": "content",
+     "display_order": 6,
+     "data": {},
+     "translations": {
+      "en": {
+       "label": "collection",
+       "fields": {}
+      },
+      "vi": {
+       "label": "collection",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "rooms",
+     "container": "content",
+     "display_order": 7,
      "data": {
       "limit": 5
      },
@@ -2347,139 +2431,35 @@
      }
     },
     {
-     "block": "new_arrivals",
-     "container": "content",
-     "display_order": 3,
-     "data": {
-      "limit": 4
-     },
-     "translations": {
-      "en": {
-       "label": "new_arrivals",
-       "fields": {}
-      },
-      "vi": {
-       "label": "new_arrivals",
-       "fields": {}
-      }
-     }
-    },
-    {
-     "block": "lookbook",
-     "container": "content",
-     "display_order": 4,
-     "data": {},
-     "translations": {
-      "en": {
-       "label": "lookbook",
-       "fields": {}
-      },
-      "vi": {
-       "label": "lookbook",
-       "fields": {}
-      }
-     }
-    },
-    {
-     "block": "product_showcase",
-     "container": "content",
-     "display_order": 5,
-     "data": {
-      "limit": 4
-     },
-     "translations": {
-      "en": {
-       "label": "product_showcase",
-       "fields": {}
-      },
-      "vi": {
-       "label": "product_showcase",
-       "fields": {}
-      }
-     }
-    },
-    {
-     "block": "craft",
-     "container": "content",
-     "display_order": 6,
-     "data": {},
-     "translations": {
-      "en": {
-       "label": "craft",
-       "fields": {}
-      },
-      "vi": {
-       "label": "craft",
-       "fields": {}
-      }
-     }
-    },
-    {
-     "block": "season_sale",
-     "container": "content",
-     "display_order": 7,
-     "data": {
-      "limit": 4
-     },
-     "translations": {
-      "en": {
-       "label": "season_sale",
-       "fields": {}
-      },
-      "vi": {
-       "label": "season_sale",
-       "fields": {}
-      }
-     }
-    },
-    {
-     "block": "promo_codes",
+     "block": "journal",
      "container": "content",
      "display_order": 8,
      "data": {
-      "limit": 3
+      "limit": 4
      },
      "translations": {
       "en": {
-       "label": "promo_codes",
+       "label": "journal",
        "fields": {}
       },
       "vi": {
-       "label": "promo_codes",
+       "label": "journal",
        "fields": {}
       }
      }
     },
     {
-     "block": "journal",
+     "block": "partners",
      "container": "content",
      "display_order": 9,
-     "data": {
-      "limit": 3
-     },
-     "translations": {
-      "en": {
-       "label": "journal",
-       "fields": {}
-      },
-      "vi": {
-       "label": "journal",
-       "fields": {}
-      }
-     }
-    },
-    {
-     "block": "services",
-     "container": "content",
-     "display_order": 10,
      "data": {},
      "translations": {
       "en": {
-       "label": "services",
+       "label": "partners",
        "fields": {}
       },
       "vi": {
-       "label": "services",
+       "label": "partners",
        "fields": {}
       }
      }
@@ -2622,94 +2602,110 @@
  ],
  "menus": [
   {
-   "name": "Rooms menu",
+   "name": "Main menu",
    "location": "primary",
    "items": [
     {
      "translations": {
-      "en": "Living room",
-      "vi": "Phòng khách"
-     },
-     "box_key": "product-categories",
-     "display_order": 0,
-     "type": "category",
-     "category": "living-room"
-    },
-    {
-     "translations": {
-      "en": "Dining room",
-      "vi": "Phòng ăn"
-     },
-     "box_key": "product-categories",
-     "display_order": 1,
-     "type": "category",
-     "category": "dining-room"
-    },
-    {
-     "translations": {
-      "en": "Bedroom",
-      "vi": "Phòng ngủ"
-     },
-     "box_key": "product-categories",
-     "display_order": 2,
-     "type": "category",
-     "category": "bedroom"
-    },
-    {
-     "translations": {
-      "en": "Workspace",
-      "vi": "Góc làm việc"
-     },
-     "box_key": "product-categories",
-     "display_order": 3,
-     "type": "category",
-     "category": "workspace"
-    },
-    {
-     "translations": {
-      "en": "Decor & lighting",
-      "vi": "Trang trí & đèn"
-     },
-     "box_key": "product-categories",
-     "display_order": 4,
-     "type": "category",
-     "category": "decor-lighting"
-    },
-    {
-     "translations": {
-      "en": "Journal",
-      "vi": "Cẩm nang"
+      "en": "Home",
+      "vi": "Trang chủ"
      },
      "box_key": "custom",
-     "display_order": 5,
+     "display_order": 0,
+     "type": "custom",
+     "link": "/"
+    },
+    {
+     "translations": {
+      "en": "About",
+      "vi": "Giới thiệu"
+     },
+     "box_key": "custom",
+     "display_order": 1,
+     "type": "custom",
+     "link": "/about"
+    },
+    {
+     "translations": {
+      "en": "Products",
+      "vi": "Sản phẩm"
+     },
+     "box_key": "custom",
+     "display_order": 2,
+     "type": "custom",
+     "link": "/collections/all",
+     "children": [
+      {
+       "translations": {
+        "en": "Living room",
+        "vi": "Phòng khách"
+       },
+       "box_key": "product-categories",
+       "display_order": 0,
+       "type": "category",
+       "category": "living-room"
+      },
+      {
+       "translations": {
+        "en": "Dining room",
+        "vi": "Phòng ăn"
+       },
+       "box_key": "product-categories",
+       "display_order": 1,
+       "type": "category",
+       "category": "dining-room"
+      },
+      {
+       "translations": {
+        "en": "Bedroom",
+        "vi": "Phòng ngủ"
+       },
+       "box_key": "product-categories",
+       "display_order": 2,
+       "type": "category",
+       "category": "bedroom"
+      },
+      {
+       "translations": {
+        "en": "Workspace",
+        "vi": "Góc làm việc"
+       },
+       "box_key": "product-categories",
+       "display_order": 3,
+       "type": "category",
+       "category": "workspace"
+      },
+      {
+       "translations": {
+        "en": "Decor & lighting",
+        "vi": "Trang trí & đèn"
+       },
+       "box_key": "product-categories",
+       "display_order": 4,
+       "type": "category",
+       "category": "decor-lighting"
+      },
+      {
+       "translations": {
+        "en": "Sale",
+        "vi": "Ưu đãi"
+       },
+       "box_key": "custom",
+       "display_order": 9,
+       "type": "custom",
+       "link": "/collections/all?sale=1"
+      }
+     ]
+    },
+    {
+     "translations": {
+      "en": "News",
+      "vi": "Tin tức"
+     },
+     "box_key": "custom",
+     "display_order": 3,
      "type": "custom",
      "link": "/categories/journal"
-    },
-    {
-     "translations": {
-      "en": "Sale",
-      "vi": "Ưu đãi"
-     },
-     "box_key": "custom",
-     "display_order": 6,
-     "type": "custom",
-     "link": "/collections/all?sale=1"
-    }
-   ]
-  },
-  {
-   "name": "Top links",
-   "location": "secondary",
-   "items": [
-    {
-     "translations": {
-      "en": "Our workshop",
-      "vi": "Xưởng mộc"
-     },
-     "box_key": "custom",
-     "display_order": 0,
-     "type": "custom",
-     "link": "/our-workshop"
     },
     {
      "translations": {
@@ -2717,7 +2713,7 @@
       "vi": "Liên hệ"
      },
      "box_key": "custom",
-     "display_order": 1,
+     "display_order": 4,
      "type": "custom",
      "link": "/contact"
     }

@@ -4,7 +4,7 @@
     $endsAt = $data['ends_at'] ?? null;
 @endphp
 @if (! empty($data['products']))
-    <section class="bg-sand px-4 py-10 sm:px-10" aria-label="{{ $title }}">
+    <section class="container-page py-14 bg-sand px-4 py-10 sm:px-10" aria-label="{{ $title }}">
         @include('frontend.components.section-heading', ['title' => $title, 'subtitle' => $data['description'] ?? null, 'viewAllUrl' => home_url('collections/all').'?sale=1'])
 
         @if ($endsAt)

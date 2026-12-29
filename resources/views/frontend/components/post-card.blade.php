@@ -1,26 +1,19 @@
 @php
-    $categories = $post['categories'] ?? [];
-    $date = ! empty($post['created_at']) ? \Illuminate\Support\Carbon::parse($post['created_at'])->locale(app()->getLocale())->isoFormat('LL') : '';
+    $date = ! empty($post['created_at']) ? \Illuminate\Support\Carbon::parse($post['created_at'])->locale(app()->getLocale())->isoFormat('L') : '';
     $cover = $post['thumbnail'] ?? null;
 @endphp
-<article class="group flex h-full flex-col">
+<article class="group flex h-full flex-col border border-slate-200 bg-white text-center">
     @if ($cover)
         <a href="{{ $post['url'] ?? '#' }}" class="block aspect-[14/9] overflow-hidden bg-sand" tabindex="-1" aria-hidden="true">
-            <img src="{{ $cover }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+            <img src="{{ $cover }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
         </a>
     @endif
-    <div class="flex flex-1 flex-col pt-5 {{ $cover ? '' : 'border-t border-ink' }}">
-        <p class="flex flex-wrap gap-x-3 text-[11px] uppercase tracking-[0.2em] text-slate-500">
-            @foreach ($categories as $category)
-                <a href="{{ $category['url'] ?? '#' }}" class="text-clay">{{ $category['name'] }}</a>
-            @endforeach
-            <time datetime="{{ $post['created_at'] ?? '' }}">{{ $date }}</time>
-        </p>
-        <h3 class="mt-2 font-serif text-xl leading-snug text-ink">
-            <a href="{{ $post['url'] ?? '#' }}" class="hover:text-clay">{{ $post['title'] }}</a>
-        </h3>
+    <div class="flex flex-1 flex-col items-center px-5 py-5">
+        <h3 class="text-sm font-bold text-ink"><a href="{{ $post['url'] ?? '#' }}" class="hover:text-clay">{{ $post['title'] }}</a></h3>
         @if (! empty($post['description']))
-            <p class="mt-2 line-clamp-3 text-sm leading-6 text-slate-500">{{ $post['description'] }}</p>
+            <p class="mt-3 line-clamp-2 text-sm leading-6 text-slate-500">{{ $post['description'] }}</p>
         @endif
+        <span class="mt-3 block h-0.5 w-4 bg-ink" aria-hidden="true"></span>
+        <time class="mt-auto pt-4 text-xs text-slate-500" datetime="{{ $post['created_at'] ?? '' }}">{{ $date }}</time>
     </div>
 </article>

@@ -2,6 +2,13 @@
 
 @section('title'){{ $post['title'] ?? '' }}@endsection
 
+@section('breadcrumbs')
+    @include('frontend.components.breadcrumbs', [
+        'title' => $post['title'] ?? '',
+        'crumbs' => collect($post['categories'] ?? [])->take(1)->mapWithKeys(fn ($category) => [$category['name'] => $category['url'] ?? '#'])->all(),
+    ])
+@endsection
+
 @section('content')
     @php
         $messages = $messages ?? trans('frontend');
@@ -48,7 +55,7 @@
             </h2>
 
             @if (! empty($commentStatus))
-                <p class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-800" role="status">{{ $commentStatus }}</p>
+                <p class="mt-4 border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-800" role="status">{{ $commentStatus }}</p>
             @endif
 
             <div class="mt-6">
@@ -57,7 +64,7 @@
 
             @include('frontend.components.pagination', ['paginator' => $comments])
 
-            <div class="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
+            <div class="mt-10 border border-slate-200 bg-white p-6">
                 <h3 class="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-ink">
                     <svg class="h-4 w-4 text-clay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M12 20h9" />

@@ -1,52 +1,32 @@
 @php
     $messages = $messages ?? trans('frontend');
     $siteName = $siteName ?? app(\App\Support\BrandData::class)->name();
-    $columns = [
-        'footer_customer_support' => $footerSupportNav ?? [],
-        'footer_policies' => $footerPolicyNav ?? [],
-    ];
     $paymentNames = $paymentNames ?? [];
     $hotline = (string) theme_setting('hotline');
     $email = (string) theme_setting('email');
     $text = fn (string $key): string => \App\Support\StoreContent::text($key);
     $socials = array_filter([
-        'Facebook' => (string) theme_setting('social_facebook'),
-        'Instagram' => (string) theme_setting('social_instagram'),
-        'Pinterest' => (string) theme_setting('social_pinterest'),
-        'YouTube' => (string) theme_setting('social_youtube'),
-    ]);
+        'Facebook' => [(string) theme_setting('social_facebook'), 'f'],
+        'Instagram' => [(string) theme_setting('social_instagram'), 'ig'],
+        'Pinterest' => [(string) theme_setting('social_pinterest'), 'p'],
+        'YouTube' => [(string) theme_setting('social_youtube'), 'yt'],
+    ], fn (array $social) => $social[0] !== '');
+    $columns = [
+        'footer_customer_support' => $footerSupportNav ?? [],
+        'footer_policies' => $footerPolicyNav ?? [],
+    ];
+    $heading = 'text-sm font-bold uppercase text-white';
 @endphp
-<footer class="mt-16 border-t border-slate-200 bg-sand">
-    <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
+<footer class="bg-night text-sm text-slate-300">
+    <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-            <p class="font-serif text-2xl">{{ $siteName }}</p>
-            <p class="mt-4 max-w-sm text-sm leading-7 text-slate-600">{{ $text('footer_about') }}</p>
-            @if ($socials !== [])
-                <ul class="mt-5 flex flex-wrap gap-4" aria-label="{{ $messages['follow_us'] }}">
-                    @foreach ($socials as $label => $url)
-                        <li><a href="{{ $url }}" target="_blank" rel="noreferrer" class="link-underline">{{ $label }}</a></li>
-                    @endforeach
-                </ul>
-            @endif
+            <h2 class="{{ $heading }}">{{ $messages['footer_about'] }}</h2>
+            <p class="mt-5 leading-7">{{ $text('footer_about') }}</p>
         </div>
 
-        @foreach ($columns as $heading => $items)
-            <div>
-                <h2 class="text-base">{{ $messages[$heading] }}</h2>
-                <ul class="mt-4 space-y-3">
-                    @forelse ($items as $item)
-                        <li>@include('frontend.components.nav-link', ['item' => $item, 'class' => 'text-sm text-slate-600 hover:text-clay'])</li>
-                    @empty
-                        <li class="text-sm text-slate-500">{{ $messages['no_menu_items'] }}</li>
-                    @endforelse
-                </ul>
-            </div>
-        @endforeach
-
         <div>
-            <h2 class="text-base">{{ $text('visit_title') }}</h2>
-            <p class="mt-4 text-sm leading-7 text-slate-600">{{ $text('visit_text') }}</p>
-            <address class="mt-3 space-y-1.5 text-sm not-italic text-slate-700">
+            <h2 class="{{ $heading }}">{{ $text('visit_title') }}</h2>
+            <address class="mt-5 space-y-3 not-italic">
                 <p>{{ $text('address') }}</p>
                 <p>{{ $text('showroom_hours') }}</p>
                 @if ($hotline !== '')
@@ -56,11 +36,50 @@
                     <p><a href="mailto:{{ $email }}" class="hover:text-clay">{{ $email }}</a></p>
                 @endif
             </address>
+            @if ($socials !== [])
+                <ul class="mt-5 flex gap-3" aria-label="{{ $messages['follow_us'] }}">
+                    @foreach ($socials as $label => [$url, $short])
+                        <li><a href="{{ $url }}" target="_blank" rel="noreferrer" aria-label="{{ $label }}" class="flex h-9 w-9 items-center justify-center rounded-full bg-teal font-bold text-white hover:bg-clay">{{ $short }}</a></li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
+
+        <div>
+            <h2 class="{{ $heading }}">{{ $messages['latest_posts'] }}</h2>
+            <ul class="mt-5 space-y-4">
+                @foreach ($footerPosts ?? [] as $post)
+                    <li class="flex gap-3">
+                        @if ($post['thumbnail'])
+                            <img src="{{ $post['thumbnail'] }}" alt="" loading="lazy" width="64" height="48" class="h-12 w-16 shrink-0 object-cover">
+                        @endif
+                        <div class="min-w-0">
+                            <a href="{{ $post['url'] }}" class="line-clamp-2 leading-5 hover:text-clay">{{ $post['title'] }}</a>
+                            <time class="text-xs text-slate-400" datetime="{{ $post['created_at'] }}">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->locale(app()->getLocale())->isoFormat('L') }}</time>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+
+        <div class="space-y-8">
+            @foreach ($columns as $title => $items)
+                <div>
+                    <h2 class="{{ $heading }}">{{ $messages[$title] }}</h2>
+                    <ul class="mt-4 space-y-2">
+                        @forelse ($items as $item)
+                            <li>@include('frontend.components.nav-link', ['item' => $item, 'class' => 'hover:text-clay'])</li>
+                        @empty
+                            <li class="text-slate-400">{{ $messages['no_menu_items'] }}</li>
+                        @endforelse
+                    </ul>
+                </div>
+            @endforeach
         </div>
     </div>
 
-    <div class="border-t border-slate-300">
-        <div class="container-page flex flex-col gap-3 py-5 text-xs text-slate-600 md:flex-row md:items-center md:justify-between">
+    <div class="bg-white text-slate-600">
+        <div class="container-page flex flex-col items-center gap-2 py-4 text-center text-xs">
             <p>&copy; {{ date('Y') }} {{ $siteName }}. {{ $text('footer_note') }}</p>
             @if ($paymentNames !== [])
                 <p>{{ $messages['payment_methods'] }}: {{ implode(' · ', $paymentNames) }}</p>

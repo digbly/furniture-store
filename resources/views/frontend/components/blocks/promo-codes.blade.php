@@ -4,7 +4,7 @@
     $title = ($data['title'] ?? null) ?: __('frontend.page_block_promo_codes');
 @endphp
 @if ($coupons !== [])
-    <section aria-label="{{ $title }}">
+    <section class="container-page py-14" aria-label="{{ $title }}">
         @include('frontend.components.section-heading', ['title' => $title, 'subtitle' => $data['description'] ?? null])
         <ul class="grid gap-4 md:grid-cols-3">
             @foreach ($coupons as $coupon)
