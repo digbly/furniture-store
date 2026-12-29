@@ -1,0 +1,15 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 5
+    paths:
+        - app
+        - database/factories
+        - database/seeders
+        - workbench/app
+        - workbench/database/seeders
+    excludePaths:
+        - vendor
+        - workbench/storage
+    treatPhpDocTypesAsCertain: false

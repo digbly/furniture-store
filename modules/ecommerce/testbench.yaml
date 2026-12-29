@@ -1,0 +1,48 @@
+# Standalone environment for `composer build` and `composer serve`.
+providers:
+  # Testbench only discovers this package, so its dependencies are listed here.
+  - Laravel\Passport\PassportServiceProvider
+  - Laravel\Socialite\SocialiteServiceProvider
+  - Astrotomic\Translatable\TranslatableServiceProvider
+  - Spatie\Permission\PermissionServiceProvider
+  - Spatie\MediaLibrary\MediaLibraryServiceProvider
+  - Spatie\Sitemap\SitemapServiceProvider
+  - Spatie\TranslationLoader\TranslationServiceProvider
+  - Spatie\Activitylog\ActivitylogServiceProvider
+  - Workbench\App\Providers\WorkbenchServiceProvider
+  - Digbly\Core\Providers\CoreServiceProvider
+  # Discovery of the nwidart module loader is disabled, hosts register this one.
+  - Digbly\Core\Modules\ModulesServiceProvider
+
+env:
+  - APP_NAME="Digbly Ecommerce"
+  - APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+  - APP_DEBUG=(true)
+  - APP_URL=http://127.0.0.1:8000
+  - AUTH_MODEL=Digbly\Core\Auth\Models\User
+  - DB_CONNECTION=sqlite
+  - SESSION_DRIVER=file
+  - CACHE_STORE=file
+  - QUEUE_CONNECTION=sync
+  - MAIL_MAILER=log
+
+workbench:
+  start: '/admin/ecommerce/orders'
+  # The Testbench migrations would create a second `users` table.
+  install: false
+  discovers:
+    web: true
+  assets:
+    - core-assets
+  build:
+    - asset-publish
+    # The translation loader does not fall back to the framework language files.
+    - lang-publish:
+        --force: true
+    - storage-link:
+        --force: true
+    - create-sqlite-db:
+        --force: true
+    - migrate-fresh:
+        --seed: true
+        --seeder: Workbench\Database\Seeders\DatabaseSeeder

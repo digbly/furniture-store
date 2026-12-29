@@ -1,0 +1,2799 @@
+{
+ "settings": {
+  "sitename": "Still & Grain",
+  "multiple_language": "prefix",
+  "language": "en",
+  "ecommerce_base_currency": "USD",
+  "translations": {
+   "en": {
+    "title": "Still & Grain",
+    "description": "Furniture and home decor, arranged room by room."
+   },
+   "vi": {
+    "title": "Still & Grain",
+    "description": "Nội thất và trang trí nhà, sắp đặt theo từng căn phòng."
+   }
+  }
+ },
+ "theme_settings": {
+  "email": "hello@example.com",
+  "lookbook_products": "alder-three-seat-sofa,ridge-coffee-table,reed-floor-lamp"
+ },
+ "categories": [
+  {
+   "slug": "living-room",
+   "parent": null,
+   "position": 0,
+   "translations": {
+    "en": {
+     "name": "Living room",
+     "slug": "living-room",
+     "description": "Sofas, lounge chairs and low tables for slow evenings."
+    },
+    "vi": {
+     "name": "Phòng khách",
+     "slug": "phong-khach",
+     "description": "Sofa, ghế thư giãn và bàn thấp cho những buổi tối thong thả."
+    }
+   }
+  },
+  {
+   "slug": "dining-room",
+   "parent": null,
+   "position": 1,
+   "translations": {
+    "en": {
+     "name": "Dining room",
+     "slug": "dining-room",
+     "description": "Tables, chairs and sideboards made for long meals."
+    },
+    "vi": {
+     "name": "Phòng ăn",
+     "slug": "phong-an",
+     "description": "Bàn, ghế và tủ buffet cho những bữa ăn dài."
+    }
+   }
+  },
+  {
+   "slug": "bedroom",
+   "parent": null,
+   "position": 2,
+   "translations": {
+    "en": {
+     "name": "Bedroom",
+     "slug": "bedroom",
+     "description": "Beds and storage that keep the night calm."
+    },
+    "vi": {
+     "name": "Phòng ngủ",
+     "slug": "phong-ngu",
+     "description": "Giường và tủ giúp giấc ngủ yên tĩnh."
+    }
+   }
+  },
+  {
+   "slug": "workspace",
+   "parent": null,
+   "position": 3,
+   "translations": {
+    "en": {
+     "name": "Workspace",
+     "slug": "workspace",
+     "description": "Desks, chairs and shelves for focused work at home."
+    },
+    "vi": {
+     "name": "Góc làm việc",
+     "slug": "goc-lam-viec",
+     "description": "Bàn, ghế và kệ để tập trung làm việc tại nhà."
+    }
+   }
+  },
+  {
+   "slug": "decor-lighting",
+   "parent": null,
+   "position": 4,
+   "translations": {
+    "en": {
+     "name": "Decor & lighting",
+     "slug": "decor-lighting",
+     "description": "Lamps, mirrors, rugs and vessels that finish a room."
+    },
+    "vi": {
+     "name": "Trang trí & đèn",
+     "slug": "trang-tri-va-den",
+     "description": "Đèn, gương, thảm và bình gốm hoàn thiện căn phòng."
+    }
+   }
+  }
+ ],
+ "products": [
+  {
+   "slug": "alder-three-seat-sofa",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Linen",
+      "Moss"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Linen",
+        "Moss"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Vải lanh",
+        "Xanh rêu"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/alder-three-seat-sofa.jpg",
+    "products/alder-three-seat-sofa-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "living-room"
+   ],
+   "translations": {
+    "en": {
+     "name": "Alder three-seat sofa",
+     "slug": "alder-three-seat-sofa",
+     "description": "A deep, soft three-seater on a solid oak base, with loose seat cushions you can turn.",
+     "content": "<h3>Dimensions</h3><p>W 228 × D 96 × H 82 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Sofa ba chỗ Alder",
+     "slug": "sofa-ba-cho-alder",
+     "description": "Sofa ba chỗ sâu và êm trên khung gỗ sồi, đệm ngồi rời có thể lật.",
+     "content": "<h3>Kích thước</h3><p>R 228 × S 96 × C 82 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-01-1",
+     "options": {
+      "Finish": "Linen"
+     },
+     "price": 149000,
+     "compare_at_price": 169000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-01-2",
+     "options": {
+      "Finish": "Moss"
+     },
+     "price": 149000,
+     "compare_at_price": 169000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "fenwick-two-seat-sofa",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Clay",
+      "Oat"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Clay",
+        "Oat"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Đất nung",
+        "Yến mạch"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/fenwick-two-seat-sofa.jpg",
+    "products/fenwick-two-seat-sofa-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "living-room"
+   ],
+   "translations": {
+    "en": {
+     "name": "Fenwick two-seat sofa",
+     "slug": "fenwick-two-seat-sofa",
+     "description": "A compact two-seater with rounded arms, sized for flats and reading corners.",
+     "content": "<h3>Dimensions</h3><p>W 168 × D 88 × H 80 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Sofa hai chỗ Fenwick",
+     "slug": "sofa-hai-cho-fenwick",
+     "description": "Sofa hai chỗ nhỏ gọn, tay bo tròn, hợp căn hộ và góc đọc sách.",
+     "content": "<h3>Kích thước</h3><p>R 168 × S 88 × C 80 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-02-1",
+     "options": {
+      "Finish": "Clay"
+     },
+     "price": 109000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-02-2",
+     "options": {
+      "Finish": "Oat"
+     },
+     "price": 109000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "rowan-lounge-chair",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Moss",
+      "Ochre"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Moss",
+        "Ochre"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Xanh rêu",
+        "Vàng nghệ"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/rowan-lounge-chair.jpg",
+    "products/rowan-lounge-chair-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "living-room"
+   ],
+   "translations": {
+    "en": {
+     "name": "Rowan lounge chair",
+     "slug": "rowan-lounge-chair",
+     "description": "A high-backed lounge chair with walnut armrests and a gently reclined seat.",
+     "content": "<h3>Dimensions</h3><p>W 82 × D 84 × H 92 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Ghế thư giãn Rowan",
+     "slug": "ghe-thu-gian-rowan",
+     "description": "Ghế thư giãn lưng cao, tay vịn gỗ óc chó và mặt ngồi hơi ngả.",
+     "content": "<h3>Kích thước</h3><p>R 82 × S 84 × C 92 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-03-1",
+     "options": {
+      "Finish": "Moss"
+     },
+     "price": 64000,
+     "compare_at_price": 72000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-03-2",
+     "options": {
+      "Finish": "Ochre"
+     },
+     "price": 64000,
+     "compare_at_price": 72000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "pebble-ottoman",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Ochre",
+      "Ink blue"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Ochre",
+        "Ink blue"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Vàng nghệ",
+        "Xanh mực"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/pebble-ottoman.jpg",
+    "products/pebble-ottoman-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "living-room"
+   ],
+   "translations": {
+    "en": {
+     "name": "Pebble ottoman",
+     "slug": "pebble-ottoman",
+     "description": "A rounded footrest that also serves as a spare seat.",
+     "content": "<h3>Dimensions</h3><p>W 76 × D 52 × H 42 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Đôn Pebble",
+     "slug": "don-pebble",
+     "description": "Đôn bo tròn để gác chân hoặc làm chỗ ngồi thêm.",
+     "content": "<h3>Kích thước</h3><p>R 76 × S 52 × C 42 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-04-1",
+     "options": {
+      "Finish": "Ochre"
+     },
+     "price": 22000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-04-2",
+     "options": {
+      "Finish": "Ink blue"
+     },
+     "price": 22000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "ridge-coffee-table",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Oak",
+      "Walnut"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Oak",
+        "Walnut"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ sồi",
+        "Gỗ óc chó"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/ridge-coffee-table.jpg",
+    "products/ridge-coffee-table-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "living-room"
+   ],
+   "translations": {
+    "en": {
+     "name": "Ridge coffee table",
+     "slug": "ridge-coffee-table",
+     "description": "A low solid-wood table with a lower rail and softened edges.",
+     "content": "<h3>Dimensions</h3><p>W 120 × D 60 × H 40 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Bàn trà Ridge",
+     "slug": "ban-tra-ridge",
+     "description": "Bàn thấp bằng gỗ đặc, có thanh giằng và cạnh bo mềm.",
+     "content": "<h3>Kích thước</h3><p>R 120 × S 60 × C 40 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-05-1",
+     "options": {
+      "Finish": "Oak"
+     },
+     "price": 42000,
+     "compare_at_price": null,
+     "stock": 3,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-05-2",
+     "options": {
+      "Finish": "Walnut"
+     },
+     "price": 42000,
+     "compare_at_price": null,
+     "stock": 3,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "harbour-media-console",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Walnut",
+      "Oak"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Walnut",
+        "Oak"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ óc chó",
+        "Gỗ sồi"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/harbour-media-console.jpg",
+    "products/harbour-media-console-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "living-room"
+   ],
+   "translations": {
+    "en": {
+     "name": "Harbour media console",
+     "slug": "harbour-media-console",
+     "description": "A reeded-front console with four doors and cable openings at the back.",
+     "content": "<h3>Dimensions</h3><p>W 180 × D 42 × H 52 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Tủ tivi Harbour",
+     "slug": "tu-tivi-harbour",
+     "description": "Tủ mặt nan bốn cánh, có lỗ đi dây phía sau.",
+     "content": "<h3>Kích thước</h3><p>R 180 × S 42 × C 52 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-06-1",
+     "options": {
+      "Finish": "Walnut"
+     },
+     "price": 87000,
+     "compare_at_price": 98000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-06-2",
+     "options": {
+      "Finish": "Oak"
+     },
+     "price": 87000,
+     "compare_at_price": 98000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "meadow-dining-table",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Oak",
+      "Walnut"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Oak",
+        "Walnut"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ sồi",
+        "Gỗ óc chó"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/meadow-dining-table.jpg",
+    "products/meadow-dining-table-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "dining-room"
+   ],
+   "translations": {
+    "en": {
+     "name": "Meadow dining table",
+     "slug": "meadow-dining-table",
+     "description": "A generous table for six with splayed legs and an oiled top.",
+     "content": "<h3>Dimensions</h3><p>W 190 × D 92 × H 75 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Bàn ăn Meadow",
+     "slug": "ban-an-meadow",
+     "description": "Bàn rộng cho sáu người, chân choãi và mặt phủ dầu.",
+     "content": "<h3>Kích thước</h3><p>R 190 × S 92 × C 75 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-07-1",
+     "options": {
+      "Finish": "Oak"
+     },
+     "price": 92000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-07-2",
+     "options": {
+      "Finish": "Walnut"
+     },
+     "price": 92000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "spindle-dining-chair",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Oak",
+      "Black stain"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Oak",
+        "Black stain"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ sồi",
+        "Sơn đen"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/spindle-dining-chair.jpg",
+    "products/spindle-dining-chair-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "dining-room"
+   ],
+   "translations": {
+    "en": {
+     "name": "Spindle dining chair",
+     "slug": "spindle-dining-chair",
+     "description": "A light spindle-back chair with an upholstered seat.",
+     "content": "<h3>Dimensions</h3><p>W 46 × D 50 × H 86 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Ghế ăn nan Spindle",
+     "slug": "ghe-an-spindle",
+     "description": "Ghế lưng nan nhẹ, mặt ngồi bọc vải.",
+     "content": "<h3>Kích thước</h3><p>R 46 × S 50 × C 86 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-08-1",
+     "options": {
+      "Finish": "Oak"
+     },
+     "price": 18000,
+     "compare_at_price": 21000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-08-2",
+     "options": {
+      "Finish": "Black stain"
+     },
+     "price": 18000,
+     "compare_at_price": 21000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "curlew-side-chair",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Clay",
+      "Charcoal"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Clay",
+        "Charcoal"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Đất nung",
+        "Xám than"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/curlew-side-chair.jpg",
+    "products/curlew-side-chair-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "dining-room"
+   ],
+   "translations": {
+    "en": {
+     "name": "Curlew side chair",
+     "slug": "curlew-side-chair",
+     "description": "A curved, fully upholstered shell on ash legs.",
+     "content": "<h3>Dimensions</h3><p>W 52 × D 54 × H 82 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Ghế Curlew",
+     "slug": "ghe-curlew",
+     "description": "Ghế bọc vải dáng cong trên chân gỗ tần bì.",
+     "content": "<h3>Kích thước</h3><p>R 52 × S 54 × C 82 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-09-1",
+     "options": {
+      "Finish": "Clay"
+     },
+     "price": 21000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-09-2",
+     "options": {
+      "Finish": "Charcoal"
+     },
+     "price": 21000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "long-table-bench",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Ash",
+      "Walnut"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Ash",
+        "Walnut"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ tần bì",
+        "Gỗ óc chó"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/long-table-bench.jpg",
+    "products/long-table-bench-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "dining-room"
+   ],
+   "translations": {
+    "en": {
+     "name": "Long table bench",
+     "slug": "long-table-bench",
+     "description": "A cushioned bench that tucks fully under the table.",
+     "content": "<h3>Dimensions</h3><p>W 150 × D 38 × H 46 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Ghế dài Long Table",
+     "slug": "ghe-dai-long-table",
+     "description": "Ghế băng có đệm, đẩy gọn dưới bàn.",
+     "content": "<h3>Kích thước</h3><p>R 150 × S 38 × C 46 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-10-1",
+     "options": {
+      "Finish": "Ash"
+     },
+     "price": 29000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-10-2",
+     "options": {
+      "Finish": "Walnut"
+     },
+     "price": 29000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "orchard-sideboard",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Oak",
+      "Black stain"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Oak",
+        "Black stain"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ sồi",
+        "Sơn đen"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/orchard-sideboard.jpg",
+    "products/orchard-sideboard-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "dining-room"
+   ],
+   "translations": {
+    "en": {
+     "name": "Orchard sideboard",
+     "slug": "orchard-sideboard",
+     "description": "Three reeded doors over adjustable shelves, for tableware and linen.",
+     "content": "<h3>Dimensions</h3><p>W 150 × D 45 × H 80 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Tủ buffet Orchard",
+     "slug": "tu-buffet-orchard",
+     "description": "Ba cánh nan và kệ điều chỉnh được, đựng bát đĩa và khăn bàn.",
+     "content": "<h3>Kích thước</h3><p>R 150 × S 45 × C 80 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-11-1",
+     "options": {
+      "Finish": "Oak"
+     },
+     "price": 99000,
+     "compare_at_price": 115000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-11-2",
+     "options": {
+      "Finish": "Black stain"
+     },
+     "price": 99000,
+     "compare_at_price": 115000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "dome-pendant-light",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Clay",
+      "Moss"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Clay",
+        "Moss"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Đất nung",
+        "Xanh rêu"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/dome-pendant-light.jpg",
+    "products/dome-pendant-light-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "decor-lighting"
+   ],
+   "translations": {
+    "en": {
+     "name": "Dome pendant light",
+     "slug": "dome-pendant-light",
+     "description": "A powder-coated dome that throws a warm, focused pool of light.",
+     "content": "<h3>Dimensions</h3><p>Ø 45 × H 28 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Đèn thả Dome",
+     "slug": "den-tha-dome",
+     "description": "Chao vòm sơn tĩnh điện cho vùng sáng ấm và tập trung.",
+     "content": "<h3>Kích thước</h3><p>Ø 45 × C 28 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-12-1",
+     "options": {
+      "Finish": "Clay"
+     },
+     "price": 16000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-12-2",
+     "options": {
+      "Finish": "Moss"
+     },
+     "price": 16000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "hollow-upholstered-bed",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Linen",
+      "Ink blue"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Linen",
+        "Ink blue"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Vải lanh",
+        "Xanh mực"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/hollow-upholstered-bed.jpg",
+    "products/hollow-upholstered-bed-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "bedroom"
+   ],
+   "translations": {
+    "en": {
+     "name": "Hollow upholstered bed",
+     "slug": "hollow-upholstered-bed",
+     "description": "A queen bed with a channel-stitched headboard and slatted base.",
+     "content": "<h3>Dimensions</h3><p>W 170 × L 215 × H 112 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Giường bọc nệm Hollow",
+     "slug": "giuong-hollow",
+     "description": "Giường cỡ queen, đầu giường may rãnh và giát nan.",
+     "content": "<h3>Kích thước</h3><p>R 170 × D 215 × C 112 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-13-1",
+     "options": {
+      "Finish": "Linen"
+     },
+     "price": 128000,
+     "compare_at_price": 145000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-13-2",
+     "options": {
+      "Finish": "Ink blue"
+     },
+     "price": 128000,
+     "compare_at_price": 145000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "wren-nightstand",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Oak",
+      "Walnut"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Oak",
+        "Walnut"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ sồi",
+        "Gỗ óc chó"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/wren-nightstand.jpg",
+    "products/wren-nightstand-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "bedroom"
+   ],
+   "translations": {
+    "en": {
+     "name": "Wren nightstand",
+     "slug": "wren-nightstand",
+     "description": "Two quiet drawers on slender legs.",
+     "content": "<h3>Dimensions</h3><p>W 48 × D 40 × H 55 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Tab đầu giường Wren",
+     "slug": "tab-dau-giuong-wren",
+     "description": "Hai ngăn kéo êm trên chân mảnh.",
+     "content": "<h3>Kích thước</h3><p>R 48 × S 40 × C 55 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-14-1",
+     "options": {
+      "Finish": "Oak"
+     },
+     "price": 21000,
+     "compare_at_price": null,
+     "stock": 3,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-14-2",
+     "options": {
+      "Finish": "Walnut"
+     },
+     "price": 21000,
+     "compare_at_price": null,
+     "stock": 3,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "tallow-six-drawer-dresser",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Ash",
+      "Walnut"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Ash",
+        "Walnut"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ tần bì",
+        "Gỗ óc chó"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/tallow-six-drawer-dresser.jpg",
+    "products/tallow-six-drawer-dresser-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "bedroom"
+   ],
+   "translations": {
+    "en": {
+     "name": "Tallow six-drawer dresser",
+     "slug": "tallow-six-drawer-dresser",
+     "description": "Six deep drawers with brass pulls and soft-close runners.",
+     "content": "<h3>Dimensions</h3><p>W 135 × D 48 × H 82 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Tủ sáu ngăn Tallow",
+     "slug": "tu-sau-ngan-tallow",
+     "description": "Sáu ngăn sâu, tay nắm đồng thau và ray giảm chấn.",
+     "content": "<h3>Kích thước</h3><p>R 135 × S 48 × C 82 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-15-1",
+     "options": {
+      "Finish": "Ash"
+     },
+     "price": 86000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-15-2",
+     "options": {
+      "Finish": "Walnut"
+     },
+     "price": 86000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "quiet-oak-wardrobe",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Oak",
+      "Ash"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Oak",
+        "Ash"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ sồi",
+        "Gỗ tần bì"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/quiet-oak-wardrobe.jpg",
+    "products/quiet-oak-wardrobe-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "bedroom"
+   ],
+   "translations": {
+    "en": {
+     "name": "Stillness wardrobe",
+     "slug": "quiet-oak-wardrobe",
+     "description": "A two-door wardrobe with a hanging rail and upper shelf.",
+     "content": "<h3>Dimensions</h3><p>W 110 × D 58 × H 190 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Tủ áo Stillness",
+     "slug": "tu-ao-stillness",
+     "description": "Tủ áo hai cánh có thanh treo và kệ trên.",
+     "content": "<h3>Kích thước</h3><p>R 110 × S 58 × C 190 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-16-1",
+     "options": {
+      "Finish": "Oak"
+     },
+     "price": 134000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-16-2",
+     "options": {
+      "Finish": "Ash"
+     },
+     "price": 134000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "arch-floor-mirror",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Walnut",
+      "Ash"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Walnut",
+        "Ash"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ óc chó",
+        "Gỗ tần bì"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/arch-floor-mirror.jpg",
+    "products/arch-floor-mirror-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "decor-lighting"
+   ],
+   "translations": {
+    "en": {
+     "name": "Arch floor mirror",
+     "slug": "arch-floor-mirror",
+     "description": "A full-length mirror in a rounded solid-wood frame.",
+     "content": "<h3>Dimensions</h3><p>W 60 × H 180 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Gương đứng Arch",
+     "slug": "guong-dung-arch",
+     "description": "Gương toàn thân khung gỗ đặc bo tròn.",
+     "content": "<h3>Kích thước</h3><p>R 60 × C 180 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-17-1",
+     "options": {
+      "Finish": "Walnut"
+     },
+     "price": 32000,
+     "compare_at_price": 38000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-17-2",
+     "options": {
+      "Finish": "Ash"
+     },
+     "price": 32000,
+     "compare_at_price": 38000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "ledger-writing-desk",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Walnut",
+      "Oak"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Walnut",
+        "Oak"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ óc chó",
+        "Gỗ sồi"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/ledger-writing-desk.jpg",
+    "products/ledger-writing-desk-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "workspace"
+   ],
+   "translations": {
+    "en": {
+     "name": "Ledger writing desk",
+     "slug": "ledger-writing-desk",
+     "description": "A slim desk on steel legs with one drawer for the small things.",
+     "content": "<h3>Dimensions</h3><p>W 130 × D 62 × H 75 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Bàn viết Ledger",
+     "slug": "ban-viet-ledger",
+     "description": "Bàn gọn chân thép, một ngăn kéo cho đồ nhỏ.",
+     "content": "<h3>Kích thước</h3><p>R 130 × S 62 × C 75 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-18-1",
+     "options": {
+      "Finish": "Walnut"
+     },
+     "price": 54000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-18-2",
+     "options": {
+      "Finish": "Oak"
+     },
+     "price": 54000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "tern-task-chair",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Charcoal",
+      "Moss"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Charcoal",
+        "Moss"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Xám than",
+        "Xanh rêu"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/tern-task-chair.jpg",
+    "products/tern-task-chair-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "workspace"
+   ],
+   "translations": {
+    "en": {
+     "name": "Tern task chair",
+     "slug": "tern-task-chair",
+     "description": "A height-adjustable chair with a woven seat and quiet castors.",
+     "content": "<h3>Dimensions</h3><p>W 66 × D 66 × H 92–102 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Ghế làm việc Tern",
+     "slug": "ghe-lam-viec-tern",
+     "description": "Ghế chỉnh độ cao, mặt ngồi vải dệt và bánh xe êm.",
+     "content": "<h3>Kích thước</h3><p>R 66 × S 66 × C 92–102 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-19-1",
+     "options": {
+      "Finish": "Charcoal"
+     },
+     "price": 39000,
+     "compare_at_price": 45000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-19-2",
+     "options": {
+      "Finish": "Moss"
+     },
+     "price": 39000,
+     "compare_at_price": 45000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "ladder-open-bookcase",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Oak",
+      "Black stain"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Oak",
+        "Black stain"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Gỗ sồi",
+        "Sơn đen"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/ladder-open-bookcase.jpg",
+    "products/ladder-open-bookcase-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "workspace"
+   ],
+   "translations": {
+    "en": {
+     "name": "Ladder open bookcase",
+     "slug": "ladder-open-bookcase",
+     "description": "Four open shelves for books, ceramics and plants.",
+     "content": "<h3>Dimensions</h3><p>W 90 × D 34 × H 180 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Kệ sách Ladder",
+     "slug": "ke-sach-ladder",
+     "description": "Bốn tầng mở cho sách, gốm và cây.",
+     "content": "<h3>Kích thước</h3><p>R 90 × S 34 × C 180 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-20-1",
+     "options": {
+      "Finish": "Oak"
+     },
+     "price": 47000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-20-2",
+     "options": {
+      "Finish": "Black stain"
+     },
+     "price": 47000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "ember-table-lamp",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Clay",
+      "Moss"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Clay",
+        "Moss"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Đất nung",
+        "Xanh rêu"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/ember-table-lamp.jpg",
+    "products/ember-table-lamp-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "decor-lighting"
+   ],
+   "translations": {
+    "en": {
+     "name": "Ember table lamp",
+     "slug": "ember-table-lamp",
+     "description": "A ceramic base with a linen shade for soft bedside light.",
+     "content": "<h3>Dimensions</h3><p>Ø 32 × H 48 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Đèn bàn Ember",
+     "slug": "den-ban-ember",
+     "description": "Chân gốm, chao vải lanh cho ánh sáng đầu giường dịu nhẹ.",
+     "content": "<h3>Kích thước</h3><p>Ø 32 × C 48 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-21-1",
+     "options": {
+      "Finish": "Clay"
+     },
+     "price": 12000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-21-2",
+     "options": {
+      "Finish": "Moss"
+     },
+     "price": 12000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "reed-floor-lamp",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Oat",
+      "Ochre"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Oat",
+        "Ochre"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Yến mạch",
+        "Vàng nghệ"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/reed-floor-lamp.jpg",
+    "products/reed-floor-lamp-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "decor-lighting"
+   ],
+   "translations": {
+    "en": {
+     "name": "Reed floor lamp",
+     "slug": "reed-floor-lamp",
+     "description": "A slim floor lamp with a weighted base and fabric shade.",
+     "content": "<h3>Dimensions</h3><p>Ø 40 × H 152 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Đèn cây Reed",
+     "slug": "den-cay-reed",
+     "description": "Đèn cây mảnh, đế nặng và chao vải.",
+     "content": "<h3>Kích thước</h3><p>Ø 40 × C 152 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-22-1",
+     "options": {
+      "Finish": "Oat"
+     },
+     "price": 19000,
+     "compare_at_price": 24000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-22-2",
+     "options": {
+      "Finish": "Ochre"
+     },
+     "price": 19000,
+     "compare_at_price": 24000,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "river-stoneware-vase",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Oat",
+      "Charcoal"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Oat",
+        "Charcoal"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Yến mạch",
+        "Xám than"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/river-stoneware-vase.jpg",
+    "products/river-stoneware-vase-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "decor-lighting"
+   ],
+   "translations": {
+    "en": {
+     "name": "River stoneware vase",
+     "slug": "river-stoneware-vase",
+     "description": "A wheel-thrown vase with a matte glaze.",
+     "content": "<h3>Dimensions</h3><p>Ø 24 × H 32 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Bình gốm River",
+     "slug": "binh-gom-river",
+     "description": "Bình gốm vuốt tay, men mờ.",
+     "content": "<h3>Kích thước</h3><p>Ø 24 × C 32 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-23-1",
+     "options": {
+      "Finish": "Oat"
+     },
+     "price": 6500,
+     "compare_at_price": null,
+     "stock": 3,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-23-2",
+     "options": {
+      "Finish": "Charcoal"
+     },
+     "price": 6500,
+     "compare_at_price": null,
+     "stock": 3,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "slug": "field-stripe-rug",
+   "status": "published",
+   "brand": null,
+   "options": [
+    {
+     "name": "Finish",
+     "values": [
+      "Clay",
+      "Moss"
+     ],
+     "translations": {
+      "en": {
+       "name": "Finish",
+       "values": [
+        "Clay",
+        "Moss"
+       ]
+      },
+      "vi": {
+       "name": "Màu hoàn thiện",
+       "values": [
+        "Đất nung",
+        "Xanh rêu"
+       ]
+      }
+     }
+    }
+   ],
+   "images": [
+    "products/field-stripe-rug.jpg",
+    "products/field-stripe-rug-alt.jpg"
+   ],
+   "rating_avg": 0,
+   "rating_count": 0,
+   "categories": [
+    "decor-lighting"
+   ],
+   "translations": {
+    "en": {
+     "name": "Field stripe rug",
+     "slug": "field-stripe-rug",
+     "description": "A flat-woven wool rug with fine ivory stripes.",
+     "content": "<h3>Dimensions</h3><p>W 160 × L 230 cm</p><h3>Care</h3><p>Dust with a soft dry cloth and wipe spills straight away.</p>"
+    },
+    "vi": {
+     "name": "Thảm sọc Field",
+     "slug": "tham-soc-field",
+     "description": "Thảm len dệt phẳng với sọc ngà mảnh.",
+     "content": "<h3>Kích thước</h3><p>R 160 × D 230 cm</p><h3>Bảo quản</h3><p>Lau bụi bằng khăn mềm khô và thấm ngay khi bị đổ nước.</p>"
+    }
+   },
+   "variants": [
+    {
+     "sku": "FS-24-1",
+     "options": {
+      "Finish": "Clay"
+     },
+     "price": 34000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "sku": "FS-24-2",
+     "options": {
+      "Finish": "Moss"
+     },
+     "price": 34000,
+     "compare_at_price": null,
+     "stock": 14,
+     "allow_backorder": false,
+     "low_stock_threshold": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  }
+ ],
+ "coupons": [
+  {
+   "code": "NEWHOME10",
+   "type": "percent",
+   "value": 10,
+   "min_subtotal": 30000,
+   "max_discount": null,
+   "usage_limit": null,
+   "per_user_limit": null,
+   "free_shipping": false,
+   "auto_apply": false,
+   "stackable": false,
+   "is_active": true,
+   "expires_in_days": 90
+  },
+  {
+   "code": "ROOM50",
+   "type": "fixed",
+   "value": 5000,
+   "min_subtotal": 80000,
+   "max_discount": null,
+   "usage_limit": null,
+   "per_user_limit": null,
+   "free_shipping": false,
+   "auto_apply": false,
+   "stackable": false,
+   "is_active": true,
+   "expires_in_days": 90
+  },
+  {
+   "code": "SHIPFREE",
+   "type": "fixed",
+   "value": 0,
+   "min_subtotal": 50000,
+   "max_discount": null,
+   "usage_limit": null,
+   "per_user_limit": null,
+   "free_shipping": true,
+   "auto_apply": false,
+   "stackable": false,
+   "is_active": true,
+   "expires_in_days": 90
+  }
+ ],
+ "payment_methods": [
+  {
+   "driver": "cod",
+   "config": {},
+   "is_active": true,
+   "position": 0,
+   "translations": {
+    "en": {
+     "name": "Cash on delivery",
+     "instructions": "Pay when your furniture is delivered."
+    },
+    "vi": {
+     "name": "Thanh toán khi nhận hàng",
+     "instructions": "Thanh toán khi nhận đồ nội thất."
+    }
+   }
+  },
+  {
+   "driver": "bank_transfer",
+   "config": {},
+   "is_active": true,
+   "position": 1,
+   "translations": {
+    "en": {
+     "name": "Bank transfer",
+     "instructions": "Transfer to the account shown on your invoice and use your order number as the reference (demo: 000000)."
+    },
+    "vi": {
+     "name": "Chuyển khoản ngân hàng",
+     "instructions": "Chuyển khoản theo tài khoản trên hoá đơn, ghi mã đơn hàng làm nội dung (demo: 000000)."
+    }
+   }
+  }
+ ],
+ "shipping_zones": [
+  {
+   "name": "Vietnam",
+   "countries": [
+    "VN"
+   ],
+   "regions": null,
+   "is_active": true,
+   "position": 0,
+   "rates": [
+    {
+     "name": "Standard delivery",
+     "type": "flat",
+     "price": 2500,
+     "min_subtotal": null,
+     "max_subtotal": null,
+     "is_active": true,
+     "position": 0
+    },
+    {
+     "name": "Free delivery",
+     "type": "free",
+     "price": 0,
+     "min_subtotal": 100000,
+     "max_subtotal": null,
+     "is_active": true,
+     "position": 1
+    }
+   ]
+  },
+  {
+   "name": "International",
+   "countries": [
+    "US",
+    "GB",
+    "AU",
+    "SG",
+    "JP"
+   ],
+   "regions": null,
+   "is_active": true,
+   "position": 1,
+   "rates": [
+    {
+     "name": "Freight delivery",
+     "type": "flat",
+     "price": 12000,
+     "min_subtotal": null,
+     "max_subtotal": null,
+     "is_active": true,
+     "position": 0
+    }
+   ]
+  }
+ ],
+ "blog_categories": [
+  {
+   "slug": "journal",
+   "translations": {
+    "en": {
+     "name": "Journal",
+     "slug": "journal",
+     "description": "Notes on rooms, materials and living well with fewer things."
+    },
+    "vi": {
+     "name": "Cẩm nang",
+     "slug": "cam-nang",
+     "description": "Ghi chép về không gian, vật liệu và sống gọn hơn."
+    }
+   }
+  }
+ ],
+ "posts": [
+  {
+   "slug": "slow-living-room",
+   "image": "journal/slow-living-room.jpg",
+   "views": 120,
+   "categories": [
+    "journal"
+   ],
+   "translations": {
+    "en": {
+     "title": "Planning a slower living room",
+     "slug": "slow-living-room",
+     "description": "Start from how you sit, not from how the room photographs.",
+     "content": "<p>Start from how you sit, not from how the room photographs.</p><p>Place the sofa first, then give every seat a surface within reach and a light of its own.</p><h2>Leave room to breathe</h2><p>Leave a clear path of at least 75 cm. Empty floor is part of the composition.</p>"
+    },
+    "vi": {
+     "title": "Sắp đặt phòng khách thong thả",
+     "slug": "phong-khach-thong-tha",
+     "description": "Bắt đầu từ cách bạn ngồi, không phải cách căn phòng lên ảnh.",
+     "content": "<p>Bắt đầu từ cách bạn ngồi, không phải cách căn phòng lên ảnh.</p><p>Đặt sofa trước, rồi để mỗi chỗ ngồi có một mặt bàn trong tầm tay và một nguồn sáng riêng.</p><h2>Chừa chỗ để thở</h2><p>Chừa lối đi ít nhất 75 cm. Khoảng sàn trống cũng là một phần của bố cục.</p>"
+    }
+   }
+  },
+  {
+   "slug": "choosing-wood",
+   "image": "journal/choosing-wood.jpg",
+   "views": 86,
+   "categories": [
+    "journal"
+   ],
+   "translations": {
+    "en": {
+     "title": "Oak, ash or walnut: choosing a wood",
+     "slug": "choosing-wood",
+     "description": "Each timber ages differently. Here is what to expect.",
+     "content": "<p>Each timber ages differently. Here is what to expect.</p><p>Oak is hard wearing and turns honey coloured. Ash is paler with an open grain. Walnut is dark and softens with light.</p><h2>Mixing woods</h2><p>Mixing two woods works when one clearly leads and the other stays in small pieces.</p>"
+    },
+    "vi": {
+     "title": "Sồi, tần bì hay óc chó: chọn loại gỗ nào",
+     "slug": "chon-go",
+     "description": "Mỗi loại gỗ lên màu theo cách riêng. Đây là điều bạn nên biết.",
+     "content": "<p>Mỗi loại gỗ lên màu theo cách riêng. Đây là điều bạn nên biết.</p><p>Sồi bền và ngả màu mật ong. Tần bì sáng hơn, vân thoáng. Óc chó sẫm và dịu dần dưới ánh sáng.</p><h2>Phối gỗ</h2><p>Phối hai loại gỗ đẹp khi một loại làm chủ đạo, loại còn lại chỉ ở món nhỏ.</p>"
+    }
+   }
+  },
+  {
+   "slug": "sideboard-styling",
+   "image": "journal/sideboard-styling.jpg",
+   "views": 64,
+   "categories": [
+    "journal"
+   ],
+   "translations": {
+    "en": {
+     "title": "Styling a sideboard without clutter",
+     "slug": "sideboard-styling",
+     "description": "Three objects, two heights and some empty space.",
+     "content": "<p>Three objects, two heights and some empty space.</p><p>Pair one tall piece, such as a lamp, with a rounded vessel of medium height.</p><h2>Keep a tray</h2><p>Keep daily items in a tray so the surface can be cleared in one move.</p>"
+    },
+    "vi": {
+     "title": "Bài trí tủ buffet không rối",
+     "slug": "bai-tri-tu-buffet",
+     "description": "Ba món đồ, hai độ cao và một khoảng trống.",
+     "content": "<p>Ba món đồ, hai độ cao và một khoảng trống.</p><p>Kết hợp một món cao như đèn với một bình tròn cao vừa.</p><h2>Dùng khay</h2><p>Để đồ dùng hằng ngày trong khay để dọn mặt tủ chỉ trong một lần.</p>"
+    }
+   }
+  },
+  {
+   "slug": "small-space-light",
+   "image": "journal/small-space-light.jpg",
+   "views": 42,
+   "categories": [
+    "journal"
+   ],
+   "translations": {
+    "en": {
+     "title": "Layering light in a small space",
+     "slug": "small-space-light",
+     "description": "Several low lamps make a small room feel larger than one bright ceiling light.",
+     "content": "<p>Several low lamps make a small room feel larger than one bright ceiling light.</p><p>Combine a pendant for tasks, a floor lamp for reading and a table lamp for evenings.</p><h2>Warm bulbs</h2><p>Choose warm bulbs around 2700 K and dim where you can.</p>"
+    },
+    "vi": {
+     "title": "Chiếu sáng nhiều lớp cho nhà nhỏ",
+     "slug": "anh-sang-nha-nho",
+     "description": "Vài đèn thấp giúp phòng nhỏ rộng hơn một đèn trần thật sáng.",
+     "content": "<p>Vài đèn thấp giúp phòng nhỏ rộng hơn một đèn trần thật sáng.</p><p>Kết hợp đèn thả để làm việc, đèn cây để đọc và đèn bàn cho buổi tối.</p><h2>Bóng đèn ấm</h2><p>Chọn bóng ấm khoảng 2700 K và chỉnh độ sáng nếu được.</p>"
+    }
+   }
+  }
+ ],
+ "pages": [
+  {
+   "slug": "home",
+   "status": "published",
+   "template": "landing",
+   "translations": {
+    "en": {
+     "title": "Home",
+     "slug": "home",
+     "description": "Furniture and home decor, room by room.",
+     "content": null
+    },
+    "vi": {
+     "title": "Trang chủ",
+     "slug": "trang-chu",
+     "description": "Nội thất và trang trí nhà theo từng căn phòng.",
+     "content": null
+    }
+   },
+   "blocks": [
+    {
+     "block": "hero",
+     "container": "content",
+     "display_order": 1,
+     "data": {},
+     "translations": {
+      "en": {
+       "label": "hero",
+       "fields": {}
+      },
+      "vi": {
+       "label": "hero",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "rooms",
+     "container": "content",
+     "display_order": 2,
+     "data": {
+      "limit": 5
+     },
+     "translations": {
+      "en": {
+       "label": "rooms",
+       "fields": {}
+      },
+      "vi": {
+       "label": "rooms",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "new_arrivals",
+     "container": "content",
+     "display_order": 3,
+     "data": {
+      "limit": 4
+     },
+     "translations": {
+      "en": {
+       "label": "new_arrivals",
+       "fields": {}
+      },
+      "vi": {
+       "label": "new_arrivals",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "lookbook",
+     "container": "content",
+     "display_order": 4,
+     "data": {},
+     "translations": {
+      "en": {
+       "label": "lookbook",
+       "fields": {}
+      },
+      "vi": {
+       "label": "lookbook",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "product_showcase",
+     "container": "content",
+     "display_order": 5,
+     "data": {
+      "limit": 4
+     },
+     "translations": {
+      "en": {
+       "label": "product_showcase",
+       "fields": {}
+      },
+      "vi": {
+       "label": "product_showcase",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "craft",
+     "container": "content",
+     "display_order": 6,
+     "data": {},
+     "translations": {
+      "en": {
+       "label": "craft",
+       "fields": {}
+      },
+      "vi": {
+       "label": "craft",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "season_sale",
+     "container": "content",
+     "display_order": 7,
+     "data": {
+      "limit": 4
+     },
+     "translations": {
+      "en": {
+       "label": "season_sale",
+       "fields": {}
+      },
+      "vi": {
+       "label": "season_sale",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "promo_codes",
+     "container": "content",
+     "display_order": 8,
+     "data": {
+      "limit": 3
+     },
+     "translations": {
+      "en": {
+       "label": "promo_codes",
+       "fields": {}
+      },
+      "vi": {
+       "label": "promo_codes",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "journal",
+     "container": "content",
+     "display_order": 9,
+     "data": {
+      "limit": 3
+     },
+     "translations": {
+      "en": {
+       "label": "journal",
+       "fields": {}
+      },
+      "vi": {
+       "label": "journal",
+       "fields": {}
+      }
+     }
+    },
+    {
+     "block": "services",
+     "container": "content",
+     "display_order": 10,
+     "data": {},
+     "translations": {
+      "en": {
+       "label": "services",
+       "fields": {}
+      },
+      "vi": {
+       "label": "services",
+       "fields": {}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "status": "published",
+   "template": null,
+   "translations": {
+    "en": {
+     "title": "About us",
+     "slug": "about",
+     "description": "About us",
+     "content": "<p>We are a demo furniture and home decor shop that arranges everything by room, so you can see how pieces live together.</p><h2>What we look for</h2><ul><li>Honest materials that age well.</li><li>Calm shapes that outlast a season.</li><li>Repairable construction.</li></ul>"
+    },
+    "vi": {
+     "title": "Giới thiệu",
+     "slug": "gioi-thieu",
+     "description": "Giới thiệu",
+     "content": "<p>Chúng tôi là cửa hàng nội thất mẫu, sắp xếp mọi thứ theo từng căn phòng để bạn thấy các món đồ sống cùng nhau thế nào.</p><h2>Điều chúng tôi tìm kiếm</h2><ul><li>Vật liệu chân thật, càng dùng càng đẹp.</li><li>Đường nét điềm tĩnh, không lỗi mốt.</li><li>Kết cấu có thể sửa chữa.</li></ul>"
+    }
+   }
+  },
+  {
+   "slug": "our-workshop",
+   "status": "published",
+   "template": null,
+   "translations": {
+    "en": {
+     "title": "Our workshop",
+     "slug": "our-workshop",
+     "description": "Our workshop",
+     "content": "<p>Frames are joined, sanded and oiled by hand in small batches. Replace this text with the story of your own makers.</p>"
+    },
+    "vi": {
+     "title": "Xưởng mộc",
+     "slug": "xuong-moc",
+     "description": "Xưởng mộc",
+     "content": "<p>Khung được ghép mộng, chà nhám và phủ dầu thủ công theo từng mẻ nhỏ. Hãy thay đoạn này bằng câu chuyện của chính bạn.</p>"
+    }
+   }
+  },
+  {
+   "slug": "contact",
+   "status": "published",
+   "template": null,
+   "translations": {
+    "en": {
+     "title": "Contact",
+     "slug": "contact",
+     "description": "Contact",
+     "content": "<p>Email hello@example.com or visit the showroom during opening hours. We are happy to help you measure and plan.</p>"
+    },
+    "vi": {
+     "title": "Liên hệ",
+     "slug": "lien-he",
+     "description": "Liên hệ",
+     "content": "<p>Gửi email tới hello@example.com hoặc ghé showroom trong giờ mở cửa. Chúng tôi sẵn lòng giúp bạn đo đạc và lên kế hoạch.</p>"
+    }
+   }
+  },
+  {
+   "slug": "delivery",
+   "status": "published",
+   "template": null,
+   "translations": {
+    "en": {
+     "title": "Delivery & assembly",
+     "slug": "delivery",
+     "description": "Delivery & assembly",
+     "content": "<p>In-stock pieces leave within five working days. Our two-person team carries furniture to the room of your choice.</p>"
+    },
+    "vi": {
+     "title": "Giao hàng & lắp đặt",
+     "slug": "giao-hang",
+     "description": "Giao hàng & lắp đặt",
+     "content": "<p>Hàng có sẵn được giao trong năm ngày làm việc. Đội hai người sẽ đưa đồ vào đúng phòng bạn chọn.</p>"
+    }
+   }
+  },
+  {
+   "slug": "returns",
+   "status": "published",
+   "template": null,
+   "translations": {
+    "en": {
+     "title": "Returns",
+     "slug": "returns",
+     "description": "Returns",
+     "content": "<p>Unused pieces can be returned within 30 days. Please keep the packaging if you can.</p>"
+    },
+    "vi": {
+     "title": "Đổi trả",
+     "slug": "doi-tra",
+     "description": "Đổi trả",
+     "content": "<p>Sản phẩm chưa sử dụng được đổi trả trong 30 ngày. Vui lòng giữ bao bì nếu có thể.</p>"
+    }
+   }
+  },
+  {
+   "slug": "warranty",
+   "status": "published",
+   "template": null,
+   "translations": {
+    "en": {
+     "title": "Warranty",
+     "slug": "warranty",
+     "description": "Warranty",
+     "content": "<p>Solid wood frames carry a five-year warranty against structural faults.</p>"
+    },
+    "vi": {
+     "title": "Bảo hành",
+     "slug": "bao-hanh",
+     "description": "Bảo hành",
+     "content": "<p>Khung gỗ đặc được bảo hành năm năm đối với lỗi kết cấu.</p>"
+    }
+   }
+  },
+  {
+   "slug": "privacy",
+   "status": "published",
+   "template": null,
+   "translations": {
+    "en": {
+     "title": "Privacy policy",
+     "slug": "privacy",
+     "description": "Privacy policy",
+     "content": "<p>We only use your details to process and deliver your order. Replace this demo text with your own policy.</p>"
+    },
+    "vi": {
+     "title": "Chính sách bảo mật",
+     "slug": "bao-mat",
+     "description": "Chính sách bảo mật",
+     "content": "<p>Thông tin của bạn chỉ dùng để xử lý và giao đơn hàng. Hãy thay nội dung mẫu này bằng chính sách của bạn.</p>"
+    }
+   }
+  }
+ ],
+ "menus": [
+  {
+   "name": "Rooms menu",
+   "location": "primary",
+   "items": [
+    {
+     "translations": {
+      "en": "Living room",
+      "vi": "Phòng khách"
+     },
+     "box_key": "product-categories",
+     "display_order": 0,
+     "type": "category",
+     "category": "living-room"
+    },
+    {
+     "translations": {
+      "en": "Dining room",
+      "vi": "Phòng ăn"
+     },
+     "box_key": "product-categories",
+     "display_order": 1,
+     "type": "category",
+     "category": "dining-room"
+    },
+    {
+     "translations": {
+      "en": "Bedroom",
+      "vi": "Phòng ngủ"
+     },
+     "box_key": "product-categories",
+     "display_order": 2,
+     "type": "category",
+     "category": "bedroom"
+    },
+    {
+     "translations": {
+      "en": "Workspace",
+      "vi": "Góc làm việc"
+     },
+     "box_key": "product-categories",
+     "display_order": 3,
+     "type": "category",
+     "category": "workspace"
+    },
+    {
+     "translations": {
+      "en": "Decor & lighting",
+      "vi": "Trang trí & đèn"
+     },
+     "box_key": "product-categories",
+     "display_order": 4,
+     "type": "category",
+     "category": "decor-lighting"
+    },
+    {
+     "translations": {
+      "en": "Journal",
+      "vi": "Cẩm nang"
+     },
+     "box_key": "custom",
+     "display_order": 5,
+     "type": "custom",
+     "link": "/categories/journal"
+    },
+    {
+     "translations": {
+      "en": "Sale",
+      "vi": "Ưu đãi"
+     },
+     "box_key": "custom",
+     "display_order": 6,
+     "type": "custom",
+     "link": "/collections/all?sale=1"
+    }
+   ]
+  },
+  {
+   "name": "Top links",
+   "location": "secondary",
+   "items": [
+    {
+     "translations": {
+      "en": "Our workshop",
+      "vi": "Xưởng mộc"
+     },
+     "box_key": "custom",
+     "display_order": 0,
+     "type": "custom",
+     "link": "/our-workshop"
+    },
+    {
+     "translations": {
+      "en": "Contact",
+      "vi": "Liên hệ"
+     },
+     "box_key": "custom",
+     "display_order": 1,
+     "type": "custom",
+     "link": "/contact"
+    }
+   ]
+  },
+  {
+   "name": "Footer help",
+   "location": "footer_support",
+   "items": [
+    {
+     "translations": {
+      "en": "Delivery & assembly",
+      "vi": "Giao hàng & lắp đặt"
+     },
+     "box_key": "custom",
+     "display_order": 0,
+     "type": "custom",
+     "link": "/delivery"
+    },
+    {
+     "translations": {
+      "en": "Returns",
+      "vi": "Đổi trả"
+     },
+     "box_key": "custom",
+     "display_order": 1,
+     "type": "custom",
+     "link": "/returns"
+    },
+    {
+     "translations": {
+      "en": "Warranty",
+      "vi": "Bảo hành"
+     },
+     "box_key": "custom",
+     "display_order": 2,
+     "type": "custom",
+     "link": "/warranty"
+    },
+    {
+     "translations": {
+      "en": "Contact",
+      "vi": "Liên hệ"
+     },
+     "box_key": "custom",
+     "display_order": 3,
+     "type": "custom",
+     "link": "/contact"
+    }
+   ]
+  },
+  {
+   "name": "Footer about",
+   "location": "footer_policy",
+   "items": [
+    {
+     "translations": {
+      "en": "About us",
+      "vi": "Giới thiệu"
+     },
+     "box_key": "custom",
+     "display_order": 0,
+     "type": "custom",
+     "link": "/about"
+    },
+    {
+     "translations": {
+      "en": "Privacy policy",
+      "vi": "Chính sách bảo mật"
+     },
+     "box_key": "custom",
+     "display_order": 1,
+     "type": "custom",
+     "link": "/privacy"
+    }
+   ]
+  }
+ ]
+}

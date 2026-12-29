@@ -1,0 +1,60 @@
+{
+    "name": "digbly/ecommerce",
+    "description": "Products with variants, orders, payments, carts and coupons",
+    "type": "digbly-module",
+    "authors": [
+        {
+            "name": "Digbly",
+            "email": "admin@digbly.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "digbly/core": "^1.1",
+        "laravel/framework": "^12.0",
+        "nwidart/laravel-modules": "^12.0"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Ecommerce\\": "app/",
+            "Modules\\Ecommerce\\Database\\Factories\\": "database/factories/",
+            "Modules\\Ecommerce\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Ecommerce\\Tests\\": "tests/",
+            "Workbench\\App\\": "workbench/app/",
+            "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
+        }
+    },
+    "scripts": {
+        "build": [
+            "@clear-env",
+            "@php vendor/bin/testbench workbench:build --ansi"
+        ],
+        "clear-env": "@php -r \"@unlink('vendor/orchestra/testbench-core/laravel/.env');\"",
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@clear-env",
+            "@php vendor/bin/testbench serve --ansi"
+        ],
+        "test": "phpunit",
+        "lint": "sh -c 'if [ -x vendor/bin/pint ]; then vendor/bin/pint --test; else echo \"Pint is not installed; skipping lint\"; fi'",
+        "format": "sh -c 'if [ -x vendor/bin/pint ]; then vendor/bin/pint; else echo \"Pint is not installed; skipping format\"; fi'",
+        "analyse": "sh -c 'if [ -x vendor/bin/phpstan ]; then vendor/bin/phpstan analyse --memory-limit=1G --no-progress; else echo \"PHPStan/Larastan is not installed; skipping analysis\"; fi'"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true,
+            "wikimedia/composer-merge-plugin": true
+        }
+    }
+}
