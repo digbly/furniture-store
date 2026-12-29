@@ -4,7 +4,8 @@
     $title = ($data['title'] ?? null) ?: $text('craft_title');
     $image = \App\Support\ThemeMedia::setting('craft_image', \App\Support\ThemeMedia::asset('craft.jpg'));
     $video = (string) theme_setting('craft_video_url');
-    $video = preg_match('#^https?://#i', $video) === 1 ? $video : '';
+    // Accept a full URL or a path on this site; anything else is ignored.
+    $video = preg_match('#^(https?://|/(?!/))#i', $video) === 1 ? $video : '';
 @endphp
 <section class="container-page grid gap-10 py-14 md:grid-cols-[5fr_6fr] md:items-center" aria-label="{{ $title }}">
     <div class="relative">

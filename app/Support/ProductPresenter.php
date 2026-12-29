@@ -248,7 +248,7 @@ class ProductPresenter
         }
 
         $slug = $translation?->slug;
-        $fallback = ThemeMedia::asset('placeholder.jpg');
+        $fallback = ThemeMedia::asset('placeholder.svg');
 
         return ['url' => $fallback, 'thumb' => $fallback, 'alt' => $name, 'placeholder' => true];
     }

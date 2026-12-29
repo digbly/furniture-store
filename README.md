@@ -40,7 +40,7 @@ Copy left empty in the customizer falls back to the translated default in `resou
 
 ## Images
 
-All artwork is original; see [database/data/furniture-store/SOURCES.md](database/data/furniture-store/SOURCES.md).
+The demo uses CC0 / public domain photographs and one CC0 video from Wikimedia Commons. Source, author and licence of every file are listed in [database/data/furniture-store/SOURCES.md](database/data/furniture-store/SOURCES.md).
 
 ## Development
 

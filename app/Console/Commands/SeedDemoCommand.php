@@ -564,7 +564,7 @@ class SeedDemoCommand extends Command
     {
         $relativePath = ltrim($relativePath, '/');
         $path = $this->dataPath.'/images/'.$relativePath;
-        $fallback = '/images/furniture-store/placeholder.jpg';
+        $fallback = '/images/furniture-store/placeholder.svg';
 
         if (! is_file($path)) {
             return $fallback;

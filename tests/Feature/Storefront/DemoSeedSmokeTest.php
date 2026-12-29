@@ -46,13 +46,13 @@ class DemoSeedSmokeTest extends TestCase
 
         $this->get('/collections/all')->assertOk()->assertViewIs('frontend.pages.catalog')->assertSee('products');
         $this->get('/vi/collections/phong-khach')->assertOk()->assertSee('Sofa ba chỗ Alder');
-        $this->get('/collections/living-room')->assertOk()->assertSee('Rowan lounge chair');
+        $this->get('/collections/living-room')->assertOk()->assertSee('Rowan butterfly chair');
         $this->get('/products/alder-three-seat-sofa')
             ->assertOk()
             ->assertViewIs('frontend.pages.product')
             ->assertSee('$1,490.00')
-            ->assertSee('Moss');
-        $this->get('/vi/products/sofa-ba-cho-alder')->assertOk()->assertSee('Vải lanh');
+            ->assertSee('Wide');
+        $this->get('/vi/products/sofa-ba-cho-alder')->assertOk()->assertSee('Rộng');
         $this->get('/search?q=sofa')->assertOk()->assertViewIs('frontend.pages.search')->assertSee('Fenwick');
         $this->get('/cart')->assertOk()->assertViewIs('frontend.pages.cart');
         $this->get('/categories/journal')->assertOk()->assertViewIs('frontend.pages.category');

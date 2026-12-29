@@ -43,7 +43,7 @@ class CategoryPresenter
         $fileSlug = $category->translations->firstWhere('locale', 'en')?->slug ?? $slug;
         $categoryImage = $fileSlug && is_file(public_path("images/furniture-store/rooms/{$fileSlug}.jpg"))
             ? ThemeMedia::asset("rooms/{$fileSlug}.jpg")
-            : ThemeMedia::asset('placeholder.jpg');
+            : ThemeMedia::asset('placeholder.svg');
 
         $image = $cover ? ProductPresenter::image($cover)['url'] : $categoryImage;
 
