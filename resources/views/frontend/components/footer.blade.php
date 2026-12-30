@@ -55,7 +55,7 @@
                         @endif
                         <div class="min-w-0">
                             <a href="{{ $post['url'] }}" class="line-clamp-2 leading-5 hover:text-clay">{{ $post['title'] }}</a>
-                            <time class="text-xs text-slate-400" datetime="{{ $post['created_at'] }}">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->locale(app()->getLocale())->isoFormat('L') }}</time>
+                            <time class="text-xs text-slate-300" datetime="{{ $post['created_at'] }}">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->locale(app()->getLocale())->isoFormat('L') }}</time>
                         </div>
                     </li>
                 @endforeach
@@ -70,7 +70,7 @@
                         @forelse ($items as $item)
                             <li>@include('frontend.components.nav-link', ['item' => $item, 'class' => 'hover:text-clay'])</li>
                         @empty
-                            <li class="text-slate-400">{{ $messages['no_menu_items'] }}</li>
+                            <li class="text-slate-300">{{ $messages['no_menu_items'] }}</li>
                         @endforelse
                     </ul>
                 </div>

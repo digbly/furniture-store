@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../views/frontend";
 @source "../views/errors";
+@source "../views/vendor/auth";
 
 [x-cloak] {
     display: none !important;
@@ -13,7 +14,7 @@
 
     --color-brand: #2e2c2a;
     --color-brand-dark: #171615;
-    --color-clay: #b4573a;
+    --color-clay: #a64c31;
     --color-sand: #f4f2ef;
     --color-paper: #ffffff;
     --color-ink: #262422;
@@ -25,12 +26,15 @@
     --color-slate-100: #efeae1;
     --color-slate-200: #e2dacd;
     --color-slate-300: #cfc5b5;
-    --color-slate-400: #938878;
+    --color-slate-400: #736a5d;
     --color-slate-500: #6f665a;
     --color-slate-600: #575047;
     --color-slate-700: #423c34;
     --color-slate-800: #2f2a24;
     --color-slate-900: #25211c;
+
+    /* Darkened so small stock/sale labels meet WCAG AA on white and sand. */
+    --color-emerald-600: #047857;
 
     --radius-md: 0.125rem;
     --radius-lg: 0.125rem;
