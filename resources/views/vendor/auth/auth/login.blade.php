@@ -15,7 +15,7 @@
 
     <form
         method="POST"
-        action="{{ route('login.attempt') }}"
+        action="{{ home_url('login') }}"
         class="mt-6 space-y-5"
         x-data="{ showPassword: false }"
         novalidate
@@ -60,7 +60,7 @@
                     :aria-label="showPassword ? '{{ __('frontend.auth_hide_password') }}' : '{{ __('frontend.auth_show_password') }}'"
                     :aria-pressed="showPassword.toString()"
                     aria-controls="login-password"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold uppercase tracking-wide text-clay hover:underline"
+                    class="absolute right-3 top-1/2 inline-flex min-h-6 -translate-y-1/2 items-center text-xs font-semibold uppercase tracking-wide text-clay hover:underline"
                 >
                     <span x-show="! showPassword">{{ __('frontend.auth_show_password') }}</span>
                     <span x-show="showPassword" x-cloak>{{ __('frontend.auth_hide_password') }}</span>
@@ -72,7 +72,7 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <label for="login-remember" class="flex cursor-pointer items-center gap-2.5 text-sm text-slate-700">
+            <label for="login-remember" class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm text-slate-700">
                 <input type="hidden" name="remember" value="0">
                 <input
                     id="login-remember"
@@ -85,7 +85,7 @@
                 {{ __('frontend.auth_remember_me') }}
             </label>
 
-            <a href="{{ route('password.request') }}" class="text-xs font-semibold text-clay hover:underline">
+            <a href="{{ home_url('forgot-password') }}" class="inline-flex min-h-6 items-center text-xs font-semibold text-clay hover:underline">
                 {{ __('frontend.auth_forgot_password') }}
             </a>
         </div>
@@ -106,15 +106,15 @@
             <div class="grid grid-cols-2 gap-3">
                 @foreach ($providers as $provider)
                     @php
-                        $providerParams = ['driver' => $provider['value']];
+                        $socialUrl = home_url('auth/social/'.rawurlencode($provider['value']).'/redirect');
 
                         if (! empty($redirect)) {
-                            $providerParams['redirect'] = $redirect;
+                            $socialUrl .= '?'.http_build_query(['redirect' => $redirect]);
                         }
                     @endphp
 
                     <a
-                        href="{{ route('social.redirect', $providerParams) }}"
+                        href="{{ $socialUrl }}"
                         class="inline-flex justify-center border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-clay hover:text-clay"
                     >
                         {{ $provider['label'] }}
@@ -126,7 +126,7 @@
 
     <p class="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-600">
         {{ __('frontend.auth_no_account') }}
-        <a href="{{ route('register') }}" class="font-semibold text-clay hover:underline">
+        <a href="{{ home_url('register') }}" class="inline-flex min-h-6 items-center font-semibold text-clay hover:underline">
             {{ __('frontend.auth_create_account') }}
         </a>
     </p>

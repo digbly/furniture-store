@@ -30,17 +30,22 @@ class ProductPresenter
         $active = $variants->filter(fn (Variant $variant) => (bool) $variant->is_active);
         $priced = $active->isNotEmpty() ? $active : $variants;
         $currency = Currency::base();
-
-        $price = $priced->min(fn (Variant $variant) => $variant->priceFor($currency));
-        $compareCandidates = $priced
-            ->map(fn (Variant $variant) => $variant->compareAtPriceFor($currency))
-            ->filter(fn ($value) => $value !== null && $price !== null && (int) $value > (int) $price);
-        $comparePrice = $compareCandidates->isNotEmpty() ? (int) $compareCandidates->max() : null;
-        $discount = $comparePrice !== null && $comparePrice > 0
-            ? (int) round((($comparePrice - (int) $price) / $comparePrice) * 100)
-            : 0;
         $inStock = $priced->contains(fn (Variant $variant) => $variant->allow_backorder || (int) $variant->stock > 0);
         $defaultVariant = $active->first(fn (Variant $variant) => $variant->allow_backorder || (int) $variant->stock > 0) ?? $active->first();
+        // Keep the card price, compare-at price and badge derived from the same
+        // variant so the displayed discount always matches the adjacent pair.
+        $displayVariant = $defaultVariant
+            ?? $priced->sortBy(fn (Variant $variant) => (int) $variant->priceFor($currency))->first();
+        $price = $displayVariant?->priceFor($currency);
+        $comparePrice = $displayVariant?->compareAtPriceFor($currency);
+
+        if ($comparePrice !== null && ($price === null || (int) $comparePrice <= (int) $price)) {
+            $comparePrice = null;
+        }
+
+        $discount = $comparePrice !== null && (int) $comparePrice > 0
+            ? (int) round((((int) $comparePrice - (int) $price) / (int) $comparePrice) * 100)
+            : 0;
 
         $slug = $translation?->slug;
         $image = self::image($product);
@@ -63,7 +68,7 @@ class ProductPresenter
             'gallery' => $gallery,
             'price' => $price !== null ? (int) $price : 0,
             'price_formatted' => Price::format($price !== null ? (int) $price : 0, $currency),
-            'compare_price' => $comparePrice,
+            'compare_price' => $comparePrice !== null ? (int) $comparePrice : null,
             'compare_price_formatted' => $comparePrice !== null ? Price::format($comparePrice, $currency) : null,
             'discount_percent' => $discount,
             'on_sale' => $discount > 0,

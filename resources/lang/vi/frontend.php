@@ -404,4 +404,7 @@ return [
     'auth_verify_continue' => 'Tiếp tục',
     'auth_verify_resend' => 'Gửi lại email xác thực',
     'auth_or_continue_with' => 'Hoặc tiếp tục với',
+    'pagination' => 'Phân trang',
+    'min_price_placeholder' => 'Tối thiểu',
+    'max_price_placeholder' => 'Tối đa',
 ];

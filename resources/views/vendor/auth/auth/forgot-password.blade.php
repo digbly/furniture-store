@@ -20,11 +20,11 @@
             <h1 id="auth-heading" class="text-2xl font-bold text-ink sm:text-3xl">{{ __('frontend.auth_forgot_success_title') }}</h1>
 
             <div class="space-y-3">
-                <a href="{{ route('password.request') }}" class="btn-primary w-full">
+                <a href="{{ home_url('forgot-password') }}" class="btn-primary w-full">
                     {{ __('frontend.auth_forgot_send_another') }}
                 </a>
 
-                <a href="{{ route('login') }}" class="link-underline inline-flex items-center gap-2 text-slate-600">
+                <a href="{{ home_url('login') }}" class="link-underline inline-flex items-center gap-2 text-slate-600">
                     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M19 12H5" />
                         <path d="m11 18-6-6 6-6" />
@@ -37,7 +37,7 @@
         <h1 id="auth-heading" class="mt-2 text-2xl font-bold text-ink sm:text-3xl">{{ __('frontend.auth_forgot_title') }}</h1>
         <p class="mt-3 text-sm leading-6 text-slate-600">{{ __('frontend.auth_forgot_subtitle') }}</p>
 
-        <form method="POST" action="{{ route('password.email') }}" class="mt-6 space-y-5" novalidate>
+        <form method="POST" action="{{ home_url('forgot-password') }}" class="mt-6 space-y-5" novalidate>
             @csrf
 
             <div>
@@ -63,7 +63,7 @@
         </form>
 
         <p class="mt-6 border-t border-slate-100 pt-5 text-center">
-            <a href="{{ route('login') }}" class="link-underline inline-flex items-center gap-2 text-slate-600">
+            <a href="{{ home_url('login') }}" class="link-underline inline-flex items-center gap-2 text-slate-600">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M19 12H5" />
                     <path d="m11 18-6-6 6-6" />

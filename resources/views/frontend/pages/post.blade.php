@@ -23,7 +23,7 @@
         <header class="mx-auto max-w-3xl text-center">
             <p class="flex flex-wrap justify-center gap-3 text-xs uppercase tracking-[0.2em]">
                 @foreach ($post['categories'] ?? [] as $category)
-                    <a href="{{ $category['url'] ?? '#' }}" class="text-clay">{{ $category['name'] }}</a>
+                    <a href="{{ $category['url'] ?? '#' }}" class="inline-flex min-h-6 items-center text-clay">{{ $category['name'] }}</a>
                 @endforeach
             </p>
             <h1 class="mt-4 text-3xl leading-tight text-ink sm:text-5xl">{{ $post['title'] ?? '' }}</h1>

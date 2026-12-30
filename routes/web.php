@@ -9,6 +9,11 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
+use Digbly\Core\Auth\Http\Controllers\Web\ForgotPasswordController;
+use Digbly\Core\Auth\Http\Controllers\Web\LoginController;
+use Digbly\Core\Auth\Http\Controllers\Web\RegisterController;
+use Digbly\Core\Auth\Http\Controllers\Web\ResetPasswordController;
+use Digbly\Core\Auth\Http\Controllers\Web\SocialLoginController;
 use Digbly\Core\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
@@ -63,6 +68,39 @@ $frontendRoutes = function (): void {
 
 // Locale-prefixed routes are registered first so a two-letter page slug can
 // never shadow a language segment.
+Route::prefix('{locale}')
+    ->where(['locale' => '[A-Za-z]{2,3}([_-][A-Za-z]{2,4})?'])
+    ->middleware(SetLocale::class)
+    ->name('frontend.locale.')
+    ->group(function (): void {
+        // Guest auth screens mirror the core endpoints under the locale
+        // segment so Vietnamese customers stay in their language.
+        Route::middleware('guest:web')->group(function (): void {
+            Route::get('login', [LoginController::class, 'show'])->name('login');
+            Route::post('login', [LoginController::class, 'store'])
+                ->middleware('throttle:login')
+                ->name('login.attempt');
+
+            Route::get('register', [RegisterController::class, 'show'])->name('register');
+            Route::post('register', [RegisterController::class, 'store'])
+                ->middleware('throttle:auth')
+                ->name('register.attempt');
+
+            Route::get('forgot-password', [ForgotPasswordController::class, 'show'])->name('password.request');
+            Route::post('forgot-password', [ForgotPasswordController::class, 'store'])
+                ->middleware('throttle:auth')
+                ->name('password.email');
+
+            Route::get('reset-password/{token}', [ResetPasswordController::class, 'show'])->name('password.reset');
+            Route::post('reset-password', [ResetPasswordController::class, 'store'])
+                ->middleware('throttle:auth')
+                ->name('password.update');
+
+            Route::get('auth/social/{driver}/redirect', [SocialLoginController::class, 'redirect'])->name('social.redirect');
+            Route::get('auth/social/{driver}/callback', [SocialLoginController::class, 'callback'])->name('social.callback');
+        });
+    });
+
 Route::prefix('{locale}')
     ->where(['locale' => '[A-Za-z]{2,3}([_-][A-Za-z]{2,4})?'])
     ->middleware(SetLocale::class)

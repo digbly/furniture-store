@@ -404,4 +404,7 @@ return [
     'auth_verify_continue' => 'Continue',
     'auth_verify_resend' => 'Resend verification email',
     'auth_or_continue_with' => 'Or continue with',
+    'pagination' => 'Pagination',
+    'min_price_placeholder' => 'Min',
+    'max_price_placeholder' => 'Max',
 ];

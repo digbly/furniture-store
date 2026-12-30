@@ -7,9 +7,57 @@
 @endphp
 
 <div
-    x-data="{ open: false }"
-    @open-cart.window="open = true"
-    @keydown.escape.window="open = false"
+    x-data="{
+        open: false,
+        opener: null,
+        previousOverflow: '',
+        openDrawer(event) {
+            this.opener = event?.detail?.trigger || document.activeElement;
+            this.open = true;
+        },
+        closeDrawer() {
+            this.open = false;
+        },
+        init() {
+            this.$watch('open', (value) => {
+                if (value) {
+                    this.previousOverflow = document.body.style.overflow;
+                    document.body.style.overflow = 'hidden';
+                    this.$nextTick(() => this.$refs.closeButton?.focus());
+                } else {
+                    document.body.style.overflow = this.previousOverflow;
+                    const opener = this.opener;
+                    this.opener = null;
+                    if (opener && typeof opener.focus === 'function') {
+                        this.$nextTick(() => opener.focus());
+                    }
+                }
+            });
+        },
+        trapFocus(event) {
+            const focusable = [...this.$refs.dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=&quot;-1&quot;])')]
+                .filter((element) => element.offsetParent !== null || element.getClientRects().length > 0);
+
+            if (focusable.length === 0) {
+                event.preventDefault();
+                return;
+            }
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            const inside = this.$refs.dialog.contains(document.activeElement);
+
+            if (event.shiftKey && (!inside || document.activeElement === first)) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && (!inside || document.activeElement === last)) {
+                event.preventDefault();
+                first.focus();
+            }
+        },
+    }"
+    @open-cart.window="openDrawer($event)"
+    @keydown.escape.window="if (open) closeDrawer()"
     class="relative"
     data-cart-drawer
 >
@@ -23,7 +71,7 @@
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
-        @click="open = false"
+        @click="closeDrawer()"
         class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm"
         aria-hidden="true"
     ></div>
@@ -32,16 +80,19 @@
     <aside
         x-show="open"
         x-cloak
+        x-ref="dialog"
+        tabindex="-1"
         x-transition:enter="transition ease-out duration-300"
         x-transition:enter-start="translate-x-full"
         x-transition:enter-end="translate-x-0"
         x-transition:leave="transition ease-in duration-200"
         x-transition:leave-start="translate-x-0"
         x-transition:leave-end="translate-x-full"
-        class="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-white shadow-2xl"
+        class="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-white shadow-2xl focus:outline-none"
         role="dialog"
         aria-modal="true"
         aria-label="{{ $messages['cart_title'] ?? 'Your cart' }}"
+        @keydown.tab="trapFocus($event)"
     >
         {{-- Header --}}
         <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
@@ -56,7 +107,8 @@
             </h2>
             <button
                 type="button"
-                @click="open = false"
+                x-ref="closeButton"
+                @click="closeDrawer()"
                 class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-clay/30"
                 aria-label="{{ $messages['close'] ?? 'Close' }}"
             >

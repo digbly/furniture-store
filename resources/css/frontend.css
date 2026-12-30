@@ -86,7 +86,7 @@
     }
 
     .link-underline {
-        @apply border-b border-current pb-0.5 text-sm font-medium transition-colors hover:text-clay;
+        @apply inline-flex min-h-6 items-center border-b border-current pb-0.5 text-sm font-medium transition-colors hover:text-clay;
     }
 
     .scrollbar-none {

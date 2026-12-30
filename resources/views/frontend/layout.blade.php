@@ -8,10 +8,12 @@
     $footerPolicyNav = $footerPolicyNav ?? [];
     $cart = $cart ?? ['count' => 0, 'items' => []];
     $flash = $flash ?? [];
-    // Sidebar widgets belong to content pages, not the shopping journey.
+    // Sidebar widgets belong to blog pages and an explicitly enabled home
+    // widget area, never to the shopping journey, search or static pages.
+    $isHome = request()->routeIs('home', '*.home');
     $showSidebar = ! empty($sidebarWidgets)
-        && ! request()->routeIs('*cart.*', '*checkout.*', '*orders.*', '*products.*', '*collections.*')
-        && ! (request()->routeIs('home', '*.home') && (string) theme_setting('home_widgets') === '0');
+        && (request()->routeIs('*posts.*', '*categories.*')
+            || ($isHome && (string) theme_setting('home_widgets') !== '0'));
     $flashStyles = [
         'success' => 'border-brand bg-white text-brand',
         'error' => 'border-clay bg-white text-clay',
@@ -58,16 +60,28 @@
 
                 @hasSection('full')
                     @yield('full')
+                    @if ($showSidebar)
+                        <div class="container-page border-t border-slate-200 py-10">
+                            @include('frontend.components.sidebar', ['widgets' => $sidebarWidgets])
+                        </div>
+                    @endif
                 @else
-                    <div class="container-page py-10">
-                        @yield('content')
-                    </div>
-                @endif
-
-                @if ($showSidebar)
-                    <div class="container-page border-t border-slate-200 py-10">
-                        @include('frontend.components.sidebar', ['widgets' => $sidebarWidgets])
-                    </div>
+                    @if ($showSidebar)
+                        <div class="container-page py-10">
+                            <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start">
+                                <div class="min-w-0">
+                                    @yield('content')
+                                </div>
+                                <div class="hidden min-w-0 lg:block">
+                                    @include('frontend.components.sidebar', ['widgets' => $sidebarWidgets])
+                                </div>
+                            </div>
+                        </div>
+                    @else
+                        <div class="container-page py-10">
+                            @yield('content')
+                        </div>
+                    @endif
                 @endif
             </main>
 

@@ -36,7 +36,7 @@
         @endif
     </div>
 
-    <h3 class="mt-4 text-sm leading-6 text-ink"><a href="{{ $productUrl }}" class="hover:text-clay">{{ $productName }}</a></h3>
+    <h3 class="mt-4 text-sm leading-6 text-ink"><a href="{{ $productUrl }}" class="inline-flex min-h-6 items-center justify-center hover:text-clay">{{ $productName }}</a></h3>
     <p class="mt-1 flex flex-wrap items-baseline justify-center gap-x-2">
         <span class="text-base font-bold text-ink">{{ $product['price_formatted'] ?? '' }}</span>
         @if (! empty($product['compare_price_formatted']))

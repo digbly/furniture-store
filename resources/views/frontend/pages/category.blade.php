@@ -6,9 +6,7 @@
     @include('frontend.components.breadcrumbs', ['title' => $heading])
 @endsection
 
-@section('full')
-    <div class="bg-sand">
-        <div class="container-page py-10">
+@section('content')
     @include('frontend.components.page-header', ['title' => $heading, 'subtitle' => $subheading ?? null])
 
     @if (empty($posts['data']))
@@ -22,6 +20,4 @@
     @endif
 
     @include('frontend.components.pagination', ['paginator' => $posts])
-        </div>
-    </div>
 @endsection

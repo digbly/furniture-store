@@ -9,7 +9,7 @@
         </a>
     @endif
     <div class="flex flex-1 flex-col items-center px-5 py-5">
-        <h3 class="text-sm font-bold text-ink"><a href="{{ $post['url'] ?? '#' }}" class="hover:text-clay">{{ $post['title'] }}</a></h3>
+        <h3 class="text-sm font-bold text-ink"><a href="{{ $post['url'] ?? '#' }}" class="inline-flex min-h-6 items-center justify-center hover:text-clay">{{ $post['title'] }}</a></h3>
         @if (! empty($post['description']))
             <p class="mt-3 line-clamp-2 text-sm leading-6 text-slate-500">{{ $post['description'] }}</p>
         @endif

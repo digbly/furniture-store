@@ -13,7 +13,7 @@
 
     <form
         method="POST"
-        action="{{ route('register') }}"
+        action="{{ home_url('register') }}"
         class="mt-6 space-y-5"
         x-data="{ showPassword: false }"
         novalidate
@@ -74,7 +74,7 @@
                     :aria-label="showPassword ? '{{ __('frontend.auth_hide_password') }}' : '{{ __('frontend.auth_show_password') }}'"
                     :aria-pressed="showPassword.toString()"
                     aria-controls="register-password"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold uppercase tracking-wide text-clay hover:underline"
+                    class="absolute right-3 top-1/2 inline-flex min-h-6 -translate-y-1/2 items-center text-xs font-semibold uppercase tracking-wide text-clay hover:underline"
                 >
                     <span x-show="! showPassword">{{ __('frontend.auth_show_password') }}</span>
                     <span x-show="showPassword" x-cloak>{{ __('frontend.auth_hide_password') }}</span>
@@ -109,7 +109,7 @@
 
     <p class="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-600">
         {{ __('frontend.auth_have_account') }}
-        <a href="{{ route('login') }}" class="font-semibold text-clay hover:underline">
+        <a href="{{ home_url('login') }}" class="font-semibold text-clay hover:underline">
             {{ __('frontend.auth_login_title') }}
         </a>
     </p>

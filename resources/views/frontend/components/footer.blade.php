@@ -30,10 +30,10 @@
                 <p>{{ $text('address') }}</p>
                 <p>{{ $text('showroom_hours') }}</p>
                 @if ($hotline !== '')
-                    <p><a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="hover:text-clay">{{ $hotline }}</a></p>
+                    <p><a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="inline-flex min-h-6 items-center hover:text-clay">{{ $hotline }}</a></p>
                 @endif
                 @if ($email !== '')
-                    <p><a href="mailto:{{ $email }}" class="hover:text-clay">{{ $email }}</a></p>
+                    <p><a href="mailto:{{ $email }}" class="inline-flex min-h-6 items-center hover:text-clay">{{ $email }}</a></p>
                 @endif
             </address>
             @if ($socials !== [])
@@ -54,7 +54,7 @@
                             <img src="{{ $post['thumbnail'] }}" alt="" loading="lazy" width="64" height="48" class="h-12 w-16 shrink-0 object-cover">
                         @endif
                         <div class="min-w-0">
-                            <a href="{{ $post['url'] }}" class="line-clamp-2 leading-5 hover:text-clay">{{ $post['title'] }}</a>
+                            <a href="{{ $post['url'] }}" class="line-clamp-2 min-h-6 leading-5 hover:text-clay">{{ $post['title'] }}</a>
                             <time class="text-xs text-slate-300" datetime="{{ $post['created_at'] }}">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->locale(app()->getLocale())->isoFormat('L') }}</time>
                         </div>
                     </li>
@@ -68,7 +68,7 @@
                     <h2 class="{{ $heading }}">{{ $messages[$title] }}</h2>
                     <ul class="mt-4 space-y-2">
                         @forelse ($items as $item)
-                            <li>@include('frontend.components.nav-link', ['item' => $item, 'class' => 'hover:text-clay'])</li>
+                            <li>@include('frontend.components.nav-link', ['item' => $item, 'class' => 'inline-flex min-h-6 items-center hover:text-clay'])</li>
                         @empty
                             <li class="text-slate-300">{{ $messages['no_menu_items'] }}</li>
                         @endforelse

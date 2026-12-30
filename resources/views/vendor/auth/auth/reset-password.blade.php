@@ -13,7 +13,7 @@
         <p class="mt-3 text-sm leading-6 text-slate-600">{{ __('frontend.auth_reset_invalid_text') }}</p>
 
         <p class="mt-6 text-center">
-            <a href="{{ route('password.request') }}" class="font-semibold text-clay hover:underline">
+            <a href="{{ home_url('forgot-password') }}" class="font-semibold text-clay hover:underline">
                 {{ __('frontend.auth_reset_request_new') }}
             </a>
         </p>
@@ -23,7 +23,7 @@
 
         <form
             method="POST"
-            action="{{ route('password.update') }}"
+            action="{{ home_url('reset-password') }}"
             class="mt-6 space-y-5"
             x-data="{ showPassword: false }"
             novalidate
@@ -69,7 +69,7 @@
                         :aria-label="showPassword ? '{{ __('frontend.auth_hide_password') }}' : '{{ __('frontend.auth_show_password') }}'"
                         :aria-pressed="showPassword.toString()"
                         aria-controls="reset-password"
-                        class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold uppercase tracking-wide text-clay hover:underline"
+                        class="absolute right-3 top-1/2 inline-flex min-h-6 -translate-y-1/2 items-center text-xs font-semibold uppercase tracking-wide text-clay hover:underline"
                     >
                         <span x-show="! showPassword">{{ __('frontend.auth_show_password') }}</span>
                         <span x-show="showPassword" x-cloak>{{ __('frontend.auth_hide_password') }}</span>
@@ -101,7 +101,7 @@
         </form>
 
         <p class="mt-6 border-t border-slate-100 pt-5 text-center">
-            <a href="{{ route('login') }}" class="link-underline text-slate-600">
+            <a href="{{ home_url('login') }}" class="link-underline text-slate-600">
                 {{ __('frontend.auth_reset_cancel') }}
             </a>
         </p>

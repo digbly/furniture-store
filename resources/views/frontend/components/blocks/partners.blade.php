@@ -13,15 +13,17 @@
     }
 @endphp
 <section class="bg-sand py-8" aria-label="{{ ($data['title'] ?? null) ?: __('frontend.page_block_partners') }}">
-    <ul class="container-page scrollbar-none flex items-center gap-8 overflow-x-auto lg:justify-between">
-        @foreach ($partners as $partner)
-            <li class="shrink-0">
-                @if ($partner['url'])
-                    <a href="{{ $partner['url'] }}" target="_blank" rel="noreferrer"><img src="{{ $partner['logo'] }}" alt="{{ $partner['name'] }}" loading="lazy" class="h-12 w-40 object-contain"></a>
-                @else
-                    <img src="{{ $partner['logo'] }}" alt="{{ $partner['name'] }}" loading="lazy" class="h-12 w-40 object-contain">
-                @endif
-            </li>
-        @endforeach
-    </ul>
+    <div tabindex="0" role="region" aria-label="{{ ($data['title'] ?? null) ?: __('frontend.page_block_partners') }}" class="container-page scrollbar-none overflow-x-auto">
+        <ul class="flex min-w-full w-max items-center gap-8 lg:justify-between">
+            @foreach ($partners as $partner)
+                <li class="shrink-0">
+                    @if ($partner['url'])
+                        <a href="{{ $partner['url'] }}" target="_blank" rel="noreferrer"><img src="{{ $partner['logo'] }}" alt="{{ $partner['name'] }}" loading="lazy" class="h-12 w-40 object-contain"></a>
+                    @else
+                        <img src="{{ $partner['logo'] }}" alt="{{ $partner['name'] }}" loading="lazy" class="h-12 w-40 object-contain">
+                    @endif
+                </li>
+            @endforeach
+        </ul>
+    </div>
 </section>

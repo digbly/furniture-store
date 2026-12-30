@@ -4,7 +4,7 @@
     $lastPage = $paginator['last_page'] ?? 1;
 @endphp
 @if ($lastPage > 1)
-    <nav aria-label="Pagination" class="mt-10 flex flex-wrap items-center gap-1.5">
+    <nav aria-label="{{ __('frontend.pagination') }}" class="mt-10 flex flex-wrap items-center gap-1.5">
         @foreach ($links as $link)
             @if (! empty($link['url']))
                 <a

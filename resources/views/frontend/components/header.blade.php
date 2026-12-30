@@ -33,7 +33,7 @@
                 <span class="text-xl font-bold tracking-tight sm:text-2xl">{{ $siteName }}</span>
             </a>
 
-            <div class="flex items-center gap-3 sm:gap-4">
+            <div class="flex items-center gap-1.5 sm:gap-3">
                 <nav class="mr-4 hidden items-center gap-8 lg:flex" aria-label="{{ $messages['nav_primary'] }}">
                     @foreach ($navMenu as $item)
                         @if (! empty($item['children']))
@@ -53,19 +53,19 @@
                 @include('frontend.components.language-switcher')
 
                 @if (Route::has('login'))
-                    <a href="{{ route('login') }}" class="hover:text-clay" aria-label="{{ $messages['login'] }}">
+                    <a href="{{ home_url('login') }}" class="inline-flex h-7 w-7 items-center justify-center hover:text-clay sm:h-9 sm:w-9" aria-label="{{ $messages['login'] }}">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5 0-9 2.700-9 6v2h18v-2c0-3.300-4-6-9-6Z" /></svg>
                     </a>
                 @endif
-                <button type="button" @click="$dispatch('open-cart')" class="relative hover:text-clay" aria-label="{{ $messages['cart_title'] }} ({{ $cartCount }})">
+                <button type="button" @click="$dispatch('open-cart', { trigger: $el })" class="relative inline-flex h-7 w-7 items-center justify-center hover:text-clay sm:h-9 sm:w-9" aria-label="{{ $messages['cart_title'] }} ({{ $cartCount }})">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.500" /><circle cx="18" cy="20" r="1.500" /><path d="M2 3h3l2.500 12h11.500l2-8H6" /></svg>
-                    <span class="absolute -right-2.5 -top-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-clay px-1 text-[10px] font-bold text-white">{{ $cartCount }}</span>
+                    <span class="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-clay px-1 text-[10px] font-bold text-white">{{ $cartCount }}</span>
                 </button>
-                <button type="button" class="ml-1 hover:text-clay" @click="search = ! search; if (search) $nextTick(() => $refs.query.focus())" :aria-expanded="search.toString()" aria-controls="header-search-panel" aria-label="{{ $messages['search'] }}">
+                <button type="button" class="inline-flex h-7 w-7 items-center justify-center hover:text-clay sm:h-9 sm:w-9" @click="search = ! search; if (search) $nextTick(() => $refs.query.focus())" :aria-expanded="search.toString()" aria-controls="header-search-panel" aria-label="{{ $messages['search'] }}">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.500-3.500" /></svg>
                 </button>
-                <button type="button" class="lg:hidden" @click="menu = ! menu" :aria-expanded="menu.toString()" aria-controls="mobile-menu" aria-label="{{ $messages['toggle_menu'] }}">
-                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <button type="button" class="inline-flex h-7 w-7 items-center justify-center lg:hidden" @click="menu = ! menu" :aria-expanded="menu.toString()" aria-controls="mobile-menu" aria-label="{{ $messages['toggle_menu'] }}">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
                 </button>
             </div>
         </div>

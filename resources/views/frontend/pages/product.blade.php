@@ -60,11 +60,6 @@
 
 @section('content')
     <div class="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)]">
-    <div class="order-last lg:order-first">
-        @include('frontend.components.shop-sidebar')
-    </div>
-
-
     <div
         x-data="{
             variants: {{ $variantJson }},
@@ -127,9 +122,9 @@
                         <span class="absolute left-3 top-3 inline-flex items-center bg-slate-700/90 px-2.5 py-1 text-xs font-semibold text-white">
                             {{ $messages['out_of_stock'] ?? 'Out of stock' }}
                         </span>
-                    @elseif (! empty($product['on_sale']) && (int) ($product['discount_percent'] ?? 0) > 0)
-                        <span class="absolute left-3 top-3 inline-flex items-center bg-brand px-2.5 py-1 text-xs font-bold text-white">
-                            -{{ (int) $product['discount_percent'] }}%
+                    @else
+                        <span x-show="hasDiscount" x-cloak class="absolute left-3 top-3 inline-flex items-center bg-brand px-2.5 py-1 text-xs font-bold text-white" x-text="'-' + discountPercent + '%'">
+                            -{{ (int) ($product['discount_percent'] ?? 0) }}%
                         </span>
                     @endif
                 </div>
@@ -169,7 +164,7 @@
                         @endif
                         @if (! empty($product['category_name']))
                             @if (! empty($product['category_url']))
-                                <a href="{{ $product['category_url'] }}" class="rounded-md bg-slate-100 px-2 py-1 text-slate-600 transition-colors hover:text-brand">{{ $product['category_name'] }}</a>
+                                <a href="{{ $product['category_url'] }}" class="inline-flex min-h-6 items-center rounded-md bg-slate-100 px-2 py-1 text-slate-600 transition-colors hover:text-brand">{{ $product['category_name'] }}</a>
                             @else
                                 <span class="rounded-md bg-slate-100 px-2 py-1 text-slate-600">{{ $product['category_name'] }}</span>
                             @endif
@@ -187,11 +182,11 @@
                             'starClass' => 'h-4 w-4',
                         ])
                         <span class="font-semibold text-slate-700">{{ number_format($reviewAvg, 1) }}</span>
-                        <a href="#reviews" class="text-slate-500 transition-colors hover:text-brand">
+                        <a href="#reviews" class="inline-flex min-h-6 items-center text-slate-500 transition-colors hover:text-brand">
                             {{ str_replace(':count', (string) $reviewCount, $messages['reviews_count'] ?? ':count reviews') }}
                         </a>
                     @else
-                        <a href="#reviews" class="text-slate-500 transition-colors hover:text-brand">{{ $messages['no_reviews'] ?? 'No reviews yet.' }}</a>
+                        <a href="#reviews" class="inline-flex min-h-6 items-center text-slate-500 transition-colors hover:text-brand">{{ $messages['no_reviews'] ?? 'No reviews yet.' }}</a>
                     @endif
                 </div>
 
@@ -200,11 +195,9 @@
                     @if (! empty($product['compare_price_formatted']))
                         <span class="text-base font-medium text-slate-400 line-through" x-show="hasDiscount" x-text="comparePrice">{{ $product['compare_price_formatted'] }}</span>
                     @endif
-                    @if (! empty($product['discount_percent']))
-                        <span class="inline-flex items-center bg-brand px-2 py-0.5 text-xs font-bold text-white" x-show="hasDiscount" x-text="'-' + discountPercent + '%'">
-                            -{{ (int) $product['discount_percent'] }}%
-                        </span>
-                    @endif
+                    <span class="inline-flex items-center bg-brand px-2 py-0.5 text-xs font-bold text-white" x-show="hasDiscount" x-cloak x-text="'-' + discountPercent + '%'">
+                        -{{ (int) ($product['discount_percent'] ?? 0) }}%
+                    </span>
                 </div>
 
                 @if (! empty($shortDescription))
@@ -344,7 +337,7 @@
                             <dt class="w-28 shrink-0 font-semibold text-slate-500">{{ $messages['category_label'] ?? 'Category' }}</dt>
                             <dd class="text-slate-800">
                                 @if (! empty($product['category_url']))
-                                    <a href="{{ $product['category_url'] }}" class="text-brand hover:underline">{{ $product['category_name'] }}</a>
+                                    <a href="{{ $product['category_url'] }}" class="inline-flex min-h-6 items-center text-brand hover:underline">{{ $product['category_name'] }}</a>
                                 @else
                                     {{ $product['category_name'] }}
                                 @endif
@@ -463,7 +456,7 @@
                             @foreach ($reviews as $review)
                                 @php
                                     $reviewDate = ! empty($review['created_at'])
-                                        ? \Illuminate\Support\Carbon::parse($review['created_at'])->format('M j, Y')
+                                        ? \Illuminate\Support\Carbon::parse($review['created_at'])->locale(app()->getLocale())->isoFormat('L')
                                         : '';
                                 @endphp
                                 <li class="rounded-lg border border-slate-200/80 p-4">
@@ -571,16 +564,19 @@
         @if (count($upsells) > 0)
             <section>
                 @include('frontend.components.title', ['title' => __('frontend.upsell_products')])
-                @include('frontend.components.carousel', ['items' => $upsells, 'partial' => 'frontend.components.product-card', 'key' => 'product', 'itemClass' => 'w-1/2 md:w-1/3'])
+                @include('frontend.components.carousel', ['items' => $upsells, 'partial' => 'frontend.components.product-card', 'key' => 'product', 'itemClass' => 'w-1/2 md:w-1/3', 'label' => __('frontend.upsell_products')])
             </section>
         @endif
 
         @if (count($related) > 0)
             <section>
                 @include('frontend.components.title', ['title' => __('frontend.related_products')])
-                @include('frontend.components.carousel', ['items' => $related, 'partial' => 'frontend.components.product-card', 'key' => 'product', 'itemClass' => 'w-1/2 md:w-1/3'])
+                @include('frontend.components.carousel', ['items' => $related, 'partial' => 'frontend.components.product-card', 'key' => 'product', 'itemClass' => 'w-1/2 md:w-1/3', 'label' => __('frontend.related_products')])
             </section>
         @endif
     </div>
+        <div class="order-last lg:order-first">
+            @include('frontend.components.shop-sidebar')
+        </div>
     </div>
 @endsection

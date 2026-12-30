@@ -23,7 +23,7 @@
                             <span class="min-w-0">
                                 <span class="block text-sm font-semibold leading-5 text-slate-700 transition-colors group-hover:text-clay">{{ $post['title'] }}</span>
                                 @if (! empty($post['created_at']))
-                                    <time datetime="{{ $post['created_at'] }}" class="mt-0.5 block text-xs text-slate-400">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->format('M j, Y') }}</time>
+                                    <time datetime="{{ $post['created_at'] }}" class="mt-0.5 block text-xs text-slate-400">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->locale(app()->getLocale())->isoFormat('L') }}</time>
                                 @endif
                             </span>
                         </a>

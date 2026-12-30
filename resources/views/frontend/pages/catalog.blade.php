@@ -16,10 +16,6 @@
 
 @section('content')
     <div class="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)]">
-        <div class="order-last lg:order-first">
-            @include('frontend.components.shop-sidebar')
-        </div>
-
         <div class="min-w-0">
             @include('frontend.components.page-header', ['title' => $heading, 'subtitle' => $subheading ?? null])
             @include('frontend.components.product-filters', ['sortAction' => $category['url'] ?? $allUrl, 'total' => $total])
@@ -33,6 +29,10 @@
                     <a href="{{ $baseUrl }}" class="btn-primary mt-6">{{ __('frontend.clear_filters') }}</a>
                 </div>
             @endif
+        </div>
+
+        <div class="order-last lg:order-first">
+            @include('frontend.components.shop-sidebar')
         </div>
     </div>
 @endsection
