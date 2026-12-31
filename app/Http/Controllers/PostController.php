@@ -7,16 +7,24 @@ use App\Support\PostPresenter;
 use Digbly\Core\Blog\Jobs\IncrementPostViews;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class PostController extends FrontendController
 {
     use ListsPosts;
 
-    public function show(string $slug): View
+    public function show(string $slug, Request $request): View|RedirectResponse
     {
         $post = $this->publishedPostsQuery()
             ->whereHas('translations', fn (Builder $query) => $query->where('slug', $slug))
             ->firstOrFail();
+
+        $activeTranslation = $post->translations->firstWhere('locale', app()->getLocale());
+
+        if ($activeTranslation !== null && $activeTranslation->slug !== $slug) {
+            return $this->canonicalRedirect($request, 'posts/'.$activeTranslation->slug);
+        }
 
         IncrementPostViews::dispatch($post->getKey());
 

@@ -19,6 +19,15 @@ class HomeController extends FrontendController
     public function index(): View
     {
         $home = Page::home();
+        $metaDescription = null;
+
+        if ($home !== null) {
+            $homeTranslation = $home->translations()
+                ->where('locale', app()->getLocale())
+                ->first()
+                ?? $home->translations()->first();
+            $metaDescription = $homeTranslation?->description;
+        }
 
         if ($home !== null && $home->template !== null) {
             $template = PageTemplate::get($home->template);
@@ -28,6 +37,7 @@ class HomeController extends FrontendController
                 return $this->render('frontend.pages.home', [
                     'heading' => __('frontend.latest_posts'),
                     'subheading' => __('frontend.latest_posts_subtitle'),
+                    'metaDescription' => $metaDescription,
                     'template' => [
                         'key' => $template->key,
                         'label' => $template->get('label'),
@@ -47,6 +57,7 @@ class HomeController extends FrontendController
         return $this->render('frontend.pages.home', [
             'heading' => __('frontend.latest_posts'),
             'subheading' => __('frontend.latest_posts_subtitle'),
+            'metaDescription' => $metaDescription,
             'posts' => $posts,
             'template' => null,
             'blocks' => [],

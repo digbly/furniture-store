@@ -1,6 +1,19 @@
 @extends('frontend.layout')
 
-@section('title'){{ $post['title'] ?? '' }}@endsection
+@php
+    $postTitle = $post['title'] ?? '';
+    $postDescription = trim(strip_tags((string) ($post['description'] ?? '')));
+    $postMetaDescription = $postDescription !== ''
+        ? \Illuminate\Support\Str::limit($postDescription, 160)
+        : __('frontend.meta_description_post', ['title' => $postTitle]);
+@endphp
+
+@section('title', $postTitle)
+@section('description', $postMetaDescription)
+@section('og_type', 'article')
+@if (! empty($post['thumbnail']))
+    @section('og_image', $post['thumbnail'])
+@endif
 
 @section('breadcrumbs')
     @include('frontend.components.breadcrumbs', [

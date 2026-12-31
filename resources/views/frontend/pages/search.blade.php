@@ -7,7 +7,8 @@
     $heading = $search !== '' ? __('frontend.search_results', ['query' => $search]) : __('frontend.search_products');
 @endphp
 
-@section('title'){{ __('frontend.search') }}@endsection
+@section('title', __('frontend.search'))
+@section('description', $search !== '' ? __('frontend.meta_description_search_query', ['query' => $search]) : __('frontend.meta_description_search'))
 
 @section('breadcrumbs')
     @include('frontend.components.breadcrumbs', ['title' => __('frontend.search')])

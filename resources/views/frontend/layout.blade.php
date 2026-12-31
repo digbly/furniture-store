@@ -19,6 +19,22 @@
         'error' => 'border-clay bg-white text-clay',
         'warning' => 'border-amber-600 bg-white text-amber-800',
     ];
+    $canonicalUrl = app(\App\Support\LocalizedUrlResolver::class)->canonicalUrl(request());
+    $metaTitle = trim((string) $__env->yieldContent('title'));
+    if ($metaTitle === '') {
+        $metaTitle = __('frontend.home');
+    }
+    $metaDescription = trim((string) $__env->yieldContent('description'));
+    if ($metaDescription === '') {
+        $metaDescription = trim((string) (setting('description') ?: __('frontend.meta_description_default')));
+    }
+    $ogImage = trim((string) $__env->yieldContent('og_image'));
+    if ($ogImage !== '' && preg_match('#^https?://#i', $ogImage) !== 1) {
+        $ogImage = url($ogImage);
+    }
+    $ogType = trim((string) $__env->yieldContent('og_type')) ?: 'website';
+    $ogLocale = str_replace('-', '_', app()->getLocale());
+    $twitterCard = $ogImage !== '' ? 'summary_large_image' : 'summary';
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -27,7 +43,24 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>@hasSection('title')@yield('title') · {{ $siteName }}@else{{ $siteName }}@endif</title>
+        <title>{{ $metaTitle }} · {{ $siteName }}</title>
+        <meta name="description" content="{{ $metaDescription }}">
+        <link rel="canonical" href="{{ $canonicalUrl }}">
+        <meta property="og:site_name" content="{{ $siteName }}">
+        <meta property="og:type" content="{{ $ogType }}">
+        <meta property="og:locale" content="{{ $ogLocale }}">
+        <meta property="og:title" content="{{ $metaTitle }} · {{ $siteName }}">
+        <meta property="og:description" content="{{ $metaDescription }}">
+        <meta property="og:url" content="{{ $canonicalUrl }}">
+        @if ($ogImage !== '')
+            <meta property="og:image" content="{{ $ogImage }}">
+        @endif
+        <meta name="twitter:card" content="{{ $twitterCard }}">
+        <meta name="twitter:title" content="{{ $metaTitle }} · {{ $siteName }}">
+        <meta name="twitter:description" content="{{ $metaDescription }}">
+        @if ($ogImage !== '')
+            <meta name="twitter:image" content="{{ $ogImage }}">
+        @endif
         <link rel="icon" href="{{ asset('images/furniture-store/logo.svg') }}" type="image/svg+xml">
 
         {{-- Pages, including 404, must still render before the assets are built. --}}

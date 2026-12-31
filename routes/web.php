@@ -45,7 +45,7 @@ $frontendRoutes = function (): void {
     // Storefront: products, categories, cart, checkout and orders.
     Route::get('/collections/all', [CollectionController::class, 'all'])->name('collections.all');
     Route::get('/collections/{slug}', [CollectionController::class, 'show'])->name('collections.show');
-    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+    Route::get('/products', [ProductController::class, 'legacyIndex'])->name('products.index');
     Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
     Route::post('/products/{product}/reviews', [ProductController::class, 'submitReview'])
         ->name('products.reviews.store')

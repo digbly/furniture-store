@@ -35,6 +35,11 @@
     $firstGalleryUrl = $gallery[0]['url'] ?? '';
     $firstGalleryAlt = $gallery[0]['alt'] ?? $productName;
     $shortDescription = $product['short_description'] ?? ($product['description'] ?? null);
+    $metaTitle = $product['meta_title'] ?: $productName;
+    $metaDescriptionSource = $product['meta_description'] ?: ($shortDescription ?: ($product['description'] ?? ''));
+    $metaDescription = $metaDescriptionSource
+        ? \Illuminate\Support\Str::limit(trim(strip_tags((string) $metaDescriptionSource)), 160)
+        : __('frontend.meta_description_product', ['name' => $productName]);
     $related = $product['related'] ?? [];
     $upsells = $product['upsells'] ?? [];
     $reviewCount = (int) ($product['rating_count'] ?? 0);
@@ -49,7 +54,12 @@
     $defaultVariantJson = \Illuminate\Support\Js::from($defaultCanBuy);
 @endphp
 
-@section('title'){{ $productName }}@endsection
+@section('title', $metaTitle)
+@section('description', $metaDescription)
+@section('og_type', 'product')
+@if ($firstGalleryUrl !== '')
+    @section('og_image', $firstGalleryUrl)
+@endif
 
 @section('breadcrumbs')
     @include('frontend.components.breadcrumbs', [
@@ -182,11 +192,11 @@
                             'starClass' => 'h-4 w-4',
                         ])
                         <span class="font-semibold text-slate-700">{{ number_format($reviewAvg, 1) }}</span>
-                        <a href="#reviews" class="inline-flex min-h-6 items-center text-slate-500 transition-colors hover:text-brand">
+                        <a href="#panel-reviews" class="inline-flex min-h-6 items-center text-slate-500 transition-colors hover:text-brand">
                             {{ str_replace(':count', (string) $reviewCount, $messages['reviews_count'] ?? ':count reviews') }}
                         </a>
                     @else
-                        <a href="#reviews" class="inline-flex min-h-6 items-center text-slate-500 transition-colors hover:text-brand">{{ $messages['no_reviews'] ?? 'No reviews yet.' }}</a>
+                        <a href="#panel-reviews" class="inline-flex min-h-6 items-center text-slate-500 transition-colors hover:text-brand">{{ $messages['no_reviews'] ?? 'No reviews yet.' }}</a>
                     @endif
                 </div>
 
@@ -362,10 +372,47 @@
         </section>
 
         {{-- Description --}}
-        <div x-data="{ tab: window.location.hash === '#reviews' ? 'reviews' : 'description' }" @hashchange.window="if (window.location.hash === '#reviews') tab = 'reviews'">
-        <div class="mb-6 flex flex-wrap border-b border-slate-200" role="tablist">
+        <div
+            x-data="{
+                tabs: ['description', 'details', 'reviews'],
+                tab: ['#reviews', '#panel-reviews'].includes(window.location.hash) ? 'reviews' : 'description',
+                select(key, focus = true) {
+                    this.tab = key;
+                    if (focus) {
+                        this.$nextTick(() => this.$refs['tab-' + key]?.focus());
+                    }
+                },
+                onTabKey(event) {
+                    const index = this.tabs.indexOf(this.tab);
+                    let next = null;
+                    if (event.key === 'ArrowRight') next = (index + 1) % this.tabs.length;
+                    if (event.key === 'ArrowLeft') next = (index - 1 + this.tabs.length) % this.tabs.length;
+                    if (event.key === 'Home') next = 0;
+                    if (event.key === 'End') next = this.tabs.length - 1;
+                    if (next === null) return;
+                    event.preventDefault();
+                    this.select(this.tabs[next]);
+                }
+            }"
+            @hashchange.window="if (['#reviews', '#panel-reviews'].includes(window.location.hash)) tab = 'reviews'"
+        >
+        <div class="mb-6 flex flex-wrap border-b border-slate-200" role="tablist" aria-label="{{ __('frontend.product_information') }}">
             @foreach (['description' => __('frontend.description'), 'details' => __('frontend.additional_info'), 'reviews' => __('frontend.reviews')] as $tabKey => $tabLabel)
-                <button type="button" role="tab" id="tab-{{ $tabKey }}" aria-controls="panel-{{ $tabKey }}" :aria-selected="(tab === '{{ $tabKey }}').toString()" @click="tab = '{{ $tabKey }}'" class="px-6 py-3 text-sm font-medium" :class="tab === '{{ $tabKey }}' ? 'bg-teal text-white' : 'text-slate-600 hover:text-clay'">{{ $tabLabel }}</button>
+                <button
+                    type="button"
+                    role="tab"
+                    id="tab-{{ $tabKey }}"
+                    x-ref="tab-{{ $tabKey }}"
+                    aria-controls="panel-{{ $tabKey }}"
+                    aria-selected="{{ $tabKey === 'description' ? 'true' : 'false' }}"
+                    :aria-selected="(tab === '{{ $tabKey }}').toString()"
+                    tabindex="{{ $tabKey === 'description' ? '0' : '-1' }}"
+                    :tabindex="tab === '{{ $tabKey }}' ? '0' : '-1'"
+                    @click="select('{{ $tabKey }}', false)"
+                    @keydown="onTabKey($event)"
+                    class="px-6 py-3 text-sm font-medium"
+                    :class="tab === '{{ $tabKey }}' ? 'bg-teal text-white' : 'text-slate-600 hover:text-clay'"
+                >{{ $tabLabel }}</button>
             @endforeach
         </div>
 
@@ -420,7 +467,7 @@
         </section>
 
         {{-- Reviews --}}
-        <section id="reviews" class="scroll-mt-24" x-show="tab === 'reviews'" x-cloak role="tabpanel" aria-labelledby="tab-reviews">
+        <section id="panel-reviews" class="scroll-mt-24" x-show="tab === 'reviews'" x-cloak role="tabpanel" aria-labelledby="tab-reviews">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-lg font-bold tracking-tight text-ink">{{ $messages['customer_reviews'] ?? 'Customer reviews' }}</h2>
                 <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">{{ $reviewCount }}</span>

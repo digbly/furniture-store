@@ -1,6 +1,7 @@
 @extends('frontend.layout')
 
-@section('title'){{ __('frontend.not_found') }}@endsection
+@section('title', __('frontend.not_found'))
+@section('description', __('frontend.not_found_description'))
 
 @section('content')
     <div class="py-16 text-center sm:py-24">

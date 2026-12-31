@@ -1,10 +1,7 @@
 @extends('frontend.layout')
 
-@section('title'){{ $heading }}@endsection
-
-@section('breadcrumbs')
-    @include('frontend.components.breadcrumbs', ['title' => __('frontend.checkout_title'), 'crumbs' => [__('frontend.cart') => home_url('cart')]])
-@endsection
+@section('title', $heading)
+@section('description', __('frontend.meta_description_default'))
 
 @section('breadcrumbs')
     @include('frontend.components.breadcrumbs', ['title' => $heading, 'crumbs' => [__('frontend.cart') => home_url('cart')]])
@@ -39,7 +36,7 @@
             </a>
         </section>
     @else
-        <form action="{{ home_url('checkout', $locale) }}" method="post" novalidate>
+        <form id="checkout-form" action="{{ home_url('checkout', $locale) }}" method="post">
             @csrf
 
             @if ($errors->any())
@@ -68,73 +65,73 @@
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div>
                                 <label for="customer_name" class="{{ $labelClass }}">{{ $messages['customer_name'] ?? 'Full name' }} <span class="text-clay">*</span></label>
-                                <input id="customer_name" type="text" name="customer_name" value="{{ old('customer_name') }}" required autocomplete="name" class="mt-1.5 {{ $inputClass }} @error('customer_name') border-clay @enderror">
+                                <input id="customer_name" type="text" name="customer_name" value="{{ old('customer_name') }}" required autocomplete="name" class="mt-1.5 {{ $inputClass }} @error('customer_name') border-clay @enderror" @error('customer_name') aria-invalid="true" aria-describedby="customer_name-error" @enderror>
                                 @error('customer_name')
-                                    <p class="mt-1 text-xs text-clay">{{ $message }}</p>
+                                    <p id="customer_name-error" class="mt-1 text-xs text-clay" role="alert">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div>
                                 <label for="customer_phone" class="{{ $labelClass }}">{{ $messages['customer_phone'] ?? 'Phone number' }} <span class="text-clay">*</span></label>
-                                <input id="customer_phone" type="tel" name="customer_phone" value="{{ old('customer_phone') }}" required autocomplete="tel" class="mt-1.5 {{ $inputClass }} @error('customer_phone') border-clay @enderror">
+                                <input id="customer_phone" type="tel" name="customer_phone" value="{{ old('customer_phone') }}" required autocomplete="tel" class="mt-1.5 {{ $inputClass }} @error('customer_phone') border-clay @enderror" @error('customer_phone') aria-invalid="true" aria-describedby="customer_phone-error" @enderror>
                                 @error('customer_phone')
-                                    <p class="mt-1 text-xs text-clay">{{ $message }}</p>
+                                    <p id="customer_phone-error" class="mt-1 text-xs text-clay" role="alert">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div class="sm:col-span-2">
                                 <label for="customer_email" class="{{ $labelClass }}">{{ $messages['customer_email'] ?? 'Email' }} <span class="text-clay">*</span></label>
-                                <input id="customer_email" type="email" name="customer_email" value="{{ old('customer_email') }}" required autocomplete="email" class="mt-1.5 {{ $inputClass }} @error('customer_email') border-clay @enderror">
+                                <input id="customer_email" type="email" name="customer_email" value="{{ old('customer_email') }}" required autocomplete="email" class="mt-1.5 {{ $inputClass }} @error('customer_email') border-clay @enderror" @error('customer_email') aria-invalid="true" aria-describedby="customer_email-error" @enderror>
                                 @error('customer_email')
-                                    <p class="mt-1 text-xs text-clay">{{ $message }}</p>
+                                    <p id="customer_email-error" class="mt-1 text-xs text-clay" role="alert">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div class="sm:col-span-2">
                                 <label for="customer_address" class="{{ $labelClass }}">{{ $messages['customer_address'] ?? 'Address' }} <span class="text-clay">*</span></label>
-                                <input id="customer_address" type="text" name="customer_address" value="{{ old('customer_address') }}" required autocomplete="street-address" class="mt-1.5 {{ $inputClass }} @error('customer_address') border-clay @enderror">
+                                <input id="customer_address" type="text" name="customer_address" value="{{ old('customer_address') }}" required autocomplete="street-address" class="mt-1.5 {{ $inputClass }} @error('customer_address') border-clay @enderror" @error('customer_address') aria-invalid="true" aria-describedby="customer_address-error" @enderror>
                                 @error('customer_address')
-                                    <p class="mt-1 text-xs text-clay">{{ $message }}</p>
+                                    <p id="customer_address-error" class="mt-1 text-xs text-clay" role="alert">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div>
                                 <label for="shipping_country" class="{{ $labelClass }}">{{ $messages['country'] ?? 'Country' }}</label>
-                                <input id="shipping_country" type="text" name="shipping_country" value="{{ old('shipping_country', $defaultCountry) }}" maxlength="2" autocomplete="country" class="mt-1.5 uppercase {{ $inputClass }} @error('shipping_country') border-clay @enderror">
+                                <input id="shipping_country" type="text" name="shipping_country" value="{{ old('shipping_country', $defaultCountry) }}" maxlength="2" autocomplete="country" class="mt-1.5 uppercase {{ $inputClass }} @error('shipping_country') border-clay @enderror" @error('shipping_country') aria-invalid="true" aria-describedby="shipping_country-error" @enderror>
                                 @error('shipping_country')
-                                    <p class="mt-1 text-xs text-clay">{{ $message }}</p>
+                                    <p id="shipping_country-error" class="mt-1 text-xs text-clay" role="alert">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div>
                                 <label for="shipping_region" class="{{ $labelClass }}">{{ $messages['region'] ?? 'Region / Province' }}</label>
-                                <input id="shipping_region" type="text" name="shipping_region" value="{{ old('shipping_region') }}" autocomplete="address-level1" class="mt-1.5 {{ $inputClass }} @error('shipping_region') border-clay @enderror">
+                                <input id="shipping_region" type="text" name="shipping_region" value="{{ old('shipping_region') }}" autocomplete="address-level1" class="mt-1.5 {{ $inputClass }} @error('shipping_region') border-clay @enderror" @error('shipping_region') aria-invalid="true" aria-describedby="shipping_region-error" @enderror>
                                 @error('shipping_region')
-                                    <p class="mt-1 text-xs text-clay">{{ $message }}</p>
+                                    <p id="shipping_region-error" class="mt-1 text-xs text-clay" role="alert">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div>
                                 <label for="shipping_city" class="{{ $labelClass }}">{{ $messages['city'] ?? 'City / District' }}</label>
-                                <input id="shipping_city" type="text" name="shipping_city" value="{{ old('shipping_city') }}" autocomplete="address-level2" class="mt-1.5 {{ $inputClass }} @error('shipping_city') border-clay @enderror">
+                                <input id="shipping_city" type="text" name="shipping_city" value="{{ old('shipping_city') }}" autocomplete="address-level2" class="mt-1.5 {{ $inputClass }} @error('shipping_city') border-clay @enderror" @error('shipping_city') aria-invalid="true" aria-describedby="shipping_city-error" @enderror>
                                 @error('shipping_city')
-                                    <p class="mt-1 text-xs text-clay">{{ $message }}</p>
+                                    <p id="shipping_city-error" class="mt-1 text-xs text-clay" role="alert">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div>
                                 <label for="shipping_postcode" class="{{ $labelClass }}">{{ $messages['postal_code'] ?? 'Postal code' }}</label>
-                                <input id="shipping_postcode" type="text" name="shipping_postcode" value="{{ old('shipping_postcode') }}" autocomplete="postal-code" class="mt-1.5 {{ $inputClass }} @error('shipping_postcode') border-clay @enderror">
+                                <input id="shipping_postcode" type="text" name="shipping_postcode" value="{{ old('shipping_postcode') }}" autocomplete="postal-code" class="mt-1.5 {{ $inputClass }} @error('shipping_postcode') border-clay @enderror" @error('shipping_postcode') aria-invalid="true" aria-describedby="shipping_postcode-error" @enderror>
                                 @error('shipping_postcode')
-                                    <p class="mt-1 text-xs text-clay">{{ $message }}</p>
+                                    <p id="shipping_postcode-error" class="mt-1 text-xs text-clay" role="alert">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div class="sm:col-span-2">
                                 <label for="note" class="{{ $labelClass }}">{{ $messages['note'] ?? 'Order note' }}</label>
-                                <textarea id="note" name="note" rows="3" placeholder="{{ $messages['note_placeholder'] ?? 'Notes about your delivery (optional)' }}" class="mt-1.5 {{ $inputClass }} @error('note') border-clay @enderror">{{ old('note') }}</textarea>
+                                <textarea id="note" name="note" rows="3" placeholder="{{ $messages['note_placeholder'] ?? 'Notes about your delivery (optional)' }}" class="mt-1.5 {{ $inputClass }} @error('note') border-clay @enderror" @error('note') aria-invalid="true" aria-describedby="note-error" @enderror>{{ old('note') }}</textarea>
                                 @error('note')
-                                    <p class="mt-1 text-xs text-clay">{{ $message }}</p>
+                                    <p id="note-error" class="mt-1 text-xs text-clay" role="alert">{{ $message }}</p>
                                 @enderror
                             </div>
                         </div>
@@ -155,7 +152,7 @@
                         @if (count($shippingRates) === 0)
                             <p class="rounded-lg bg-amber-50 px-3.5 py-3 text-sm text-amber-800">{{ $messages['no_shipping_methods'] ?? 'Shipping will be confirmed with your order.' }}</p>
                         @else
-                            <fieldset class="space-y-2.5">
+                            <fieldset class="space-y-2.5" @error('shipping_rate_id') aria-invalid="true" aria-describedby="shipping_rate_id-error" tabindex="-1" @enderror>
                                 <legend class="sr-only">{{ $messages['shipping_method'] ?? 'Shipping method' }}</legend>
                                 @foreach ($shippingRates as $rate)
                                     @php $rateId = (string) $rate['id']; $checked = (string) $selectedShipping === $rateId; @endphp
@@ -171,7 +168,7 @@
                                 @endforeach
                             </fieldset>
                             @error('shipping_rate_id')
-                                <p class="mt-2 text-xs text-clay">{{ $message }}</p>
+                                <p id="shipping_rate_id-error" class="mt-2 text-xs text-clay" role="alert">{{ $message }}</p>
                             @enderror
                         @endif
                     </section>
@@ -189,7 +186,7 @@
                         @if ($noPaymentMethods)
                             <p class="rounded-lg bg-sand px-3.5 py-3 text-sm font-medium text-clay">{{ $messages['no_payment_methods'] ?? 'No payment methods are available right now.' }}</p>
                         @else
-                            <fieldset class="space-y-2.5">
+                            <fieldset class="space-y-2.5" @error('payment_method_id') aria-invalid="true" aria-describedby="payment_method_id-error" tabindex="-1" @enderror>
                                 <legend class="sr-only">{{ $messages['payment_method'] ?? 'Payment method' }}</legend>
                                 @foreach ($paymentMethods as $method)
                                     @php $methodId = (string) $method['id']; $checked = (string) $selectedPayment === $methodId; @endphp
@@ -205,7 +202,7 @@
                                 @endforeach
                             </fieldset>
                             @error('payment_method_id')
-                                <p class="mt-2 text-xs text-clay">{{ $message }}</p>
+                                <p id="payment_method_id-error" class="mt-2 text-xs text-clay" role="alert">{{ $message }}</p>
                             @enderror
                         @endif
                     </section>
@@ -302,3 +299,14 @@
         </form>
     @endif
 @endsection
+
+@push('scripts')
+    <script>
+        (function () {
+            var firstInvalid = document.querySelector('#checkout-form [aria-invalid="true"]');
+            if (firstInvalid instanceof HTMLElement) {
+                firstInvalid.focus();
+            }
+        })();
+    </script>
+@endpush

@@ -6,6 +6,7 @@ use App\Support\CatalogQuery;
 use App\Support\CategoryPresenter;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Modules\Ecommerce\Models\Category;
 use Modules\Ecommerce\Models\Product;
@@ -25,12 +26,18 @@ class CollectionController extends FrontendController
     /**
      * A product category with its products and filters.
      */
-    public function show(string $slug, Request $request): View
+    public function show(string $slug, Request $request): View|RedirectResponse
     {
         $category = Category::query()
             ->with('translations')
             ->whereHas('translations', fn (Builder $builder) => $builder->where('slug', $slug))
             ->firstOrFail();
+
+        $activeTranslation = $category->translations->firstWhere('locale', app()->getLocale());
+
+        if ($activeTranslation !== null && $activeTranslation->slug !== $slug) {
+            return $this->canonicalRedirect($request, 'collections/'.$activeTranslation->slug);
+        }
 
         $card = CategoryPresenter::card($category);
         $products = $this->catalog->paginate($request, $slug, (int) config('frontend.per_page', 12));

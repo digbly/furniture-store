@@ -8,7 +8,8 @@
     $baseUrl = $baseUrl ?? $allUrl;
 @endphp
 
-@section('title'){{ $heading }}@endsection
+@section('title', $heading)
+@section('description', $subheading ?: __('frontend.meta_description_catalog', ['heading' => $heading]))
 
 @section('breadcrumbs')
     @include('frontend.components.breadcrumbs', ['title' => $heading, 'crumbs' => $category ? [__('frontend.all_products') => $allUrl] : []])

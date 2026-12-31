@@ -1,6 +1,17 @@
 @extends('frontend.layout')
 
-@section('title'){{ $heading ?? '' }}@endsection
+@php
+    $pageDescription = trim((string) ($description ?? ''));
+    if ($pageDescription === '') {
+        $pageDescription = trim(strip_tags((string) ($content ?? '')));
+    }
+    $pageMetaDescription = $pageDescription !== ''
+        ? \Illuminate\Support\Str::limit($pageDescription, 160)
+        : __('frontend.meta_description_page', ['title' => $heading ?? '']);
+@endphp
+
+@section('title', $heading ?? '')
+@section('description', $pageMetaDescription)
 
 @if (($template ?? null) !== null && ($blocks ?? []) !== [])
     @section('full')

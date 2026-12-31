@@ -29,15 +29,29 @@ class ProductController extends FrontendController
     }
 
     /**
+     * Legacy catalogue alias redirects to the canonical collection index.
+     */
+    public function legacyIndex(Request $request): RedirectResponse
+    {
+        return $this->canonicalRedirect($request, 'collections/all');
+    }
+
+    /**
      * A single product with gallery, variants and approved reviews.
      */
-    public function show(string $slug, Request $request): View
+    public function show(string $slug, Request $request): View|RedirectResponse
     {
         $product = Product::query()
             ->published()
             ->with(['translations', 'variants', 'categories.translations'])
             ->whereHas('translations', fn (Builder $builder) => $builder->where('slug', $slug))
             ->firstOrFail();
+
+        $activeTranslation = $product->translations->firstWhere('locale', app()->getLocale());
+
+        if ($activeTranslation !== null && $activeTranslation->slug !== $slug) {
+            return $this->canonicalRedirect($request, 'products/'.$activeTranslation->slug);
+        }
 
         $reviews = $this->reviews->approvedFor($product);
 

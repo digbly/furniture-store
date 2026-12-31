@@ -1,6 +1,7 @@
 @extends('frontend.layout')
 
-@section('title'){{ $heading }}@endsection
+@section('title', $heading)
+@section('description', $subheading ?: __('frontend.meta_description_category', ['heading' => $heading]))
 
 @section('breadcrumbs')
     @include('frontend.components.breadcrumbs', ['title' => $heading])

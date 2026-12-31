@@ -1,5 +1,8 @@
 @extends('frontend.layout')
 
+@section('title', __('frontend.home'))
+@section('description', ($metaDescription ?? null) ?: (setting('description') ?: __('frontend.meta_description_home')))
+
 @if (($template ?? null) !== null && ($blocks ?? []) !== [])
     @section('full')
         @foreach ($template['blocks'] ?? [] as $container => $containerLabel)
